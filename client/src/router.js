@@ -1,0 +1,94 @@
+import { createRouter, createWebHashHistory } from 'vue-router'
+import Home from './views/Home.vue'
+import Schedule from './views/Schedule.vue'
+import Details from './views/Details.vue'
+import Story from './views/Story.vue'
+
+export const routes = [
+
+  { path: '/', name: 'Home', component: Home, meta: { page: 'home' } },
+  { path: '/story', name: 'Story', component: Story},
+  { path: '/schedule', name: 'Wedding Schedule', component: Schedule },
+  { path: '/details', name: 'Details', component: Details },
+  { path: '/aso-ebi', name: 'Aso Ebi', component: () => import('./views/AsoEbi.vue') },
+  // The homepage, scrolled down to its RSVP form
+  { path: '/rsvp', name: 'RSVP', component: Home, meta: { page: 'home', scrollTo: '#rsvp' } },
+
+]
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes: [
+    ...routes,
+    // Kept out of `routes` so it doesn't appear in the site menu.
+    {
+      path: '/admin',
+      component: () => import('./views/admin/AdminLayout.vue'),
+      meta: { admin: true },
+      children: [
+        { path: '', name: 'Admin', component: () => import('./views/admin/AdminFamilies.vue') },
+        { path: 'families/:id(\\d+)', name: 'Admin family', component: () => import('./views/admin/AdminFamily.vue') },
+        { path: 'asoebi', name: 'Admin Aso Ebi', component: () => import('./views/admin/AdminAsoebi.vue') },
+        {
+          path: 'gallery',
+          name: 'Admin gallery',
+          component: () => import('./views/admin/AdminPlaceholder.vue'),
+          props: { title: 'Album Gallery', text: 'Photo uploads are coming soon.' },
+        },
+        {
+          path: 'wishlists',
+          name: 'Admin wishlists',
+          component: () => import('./views/admin/AdminPlaceholder.vue'),
+          props: { title: 'Wishlists', text: 'Wishlist management is coming soon.' },
+        },
+      ],
+    },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+  ],
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+    if (!to.meta.scrollTo) return { top: 0 }
+    return waitFor(to.meta.scrollTo).then((el) =>
+      // scroll-margin-top keeps the target clear of the sticky menu bar
+      el ? { el, top: parseFloat(getComputedStyle(el).scrollMarginTop) || 0, behavior: 'smooth' } : { top: 0 },
+    )
+  },
+})
+
+// After the site is rebuilt, a tab opened earlier still asks for the old page files
+// (e.g. AsoEbi-<old>.js), which are gone, so links to those pages did nothing. Load
+// the new version of the site at the page that was clicked. The stored flag stops a
+// reload loop if the file is missing for another reason (e.g. offline).
+const RELOADED = 'reloaded-for-update'
+router.onError((err, to) => {
+  const missingFile = /dynamically imported module|Importing a module script failed|error loading dynamically/i.test(
+    err?.message || '',
+  )
+  if (!missingFile || sessionStorage.getItem(RELOADED) === to.fullPath) return
+  sessionStorage.setItem(RELOADED, to.fullPath)
+  location.assign(router.resolve(to.fullPath).href)
+  location.reload()
+})
+router.afterEach(() => sessionStorage.removeItem(RELOADED))
+
+export default router
+
+// Coming from another page, the target only appears once the page fade has finished.
+function waitFor(selector, timeout = 1500) {
+  const start = performance.now()
+  return new Promise((resolve) => {
+    const check = () => {
+      const el = document.querySelector(selector)
+      if (el || performance.now() - start > timeout) resolve(el)
+      else requestAnimationFrame(check)
+    }
+    check()
+  })
+}
+
+// A link back to the route already open (e.g. RSVP after scrolling away) doesn't navigate,
+// so scroll again ourselves.
+export function rescroll(route) {
+  const el = route.meta.scrollTo && document.querySelector(route.meta.scrollTo)
+  if (el) el.scrollIntoView({ behavior: 'smooth' })
+}

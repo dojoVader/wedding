@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&display=swap');
+
+:root {
+  --cream: #F4F1E8;
+  --wedding: #59402B;
+  --olive: #8b8947;
+  --olive-dark: #6f6c33;
+  --olive-deep: #5f5c3e;
+  --ink: #605d3f;
+  --heading: #686531;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --display: 'Forum', 'Cormorant Garamond', serif;
+  --menu: 'Andika',serif;
+  --script: "Pinyon Script", cursive;
+  --sans: 'Josefin Sans', sans-serif;
+  --nav-h: 44px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.painted{
+  box-shadow: 0px 2px 6px 0px #00000038;
+}
+
+html, body { margin: 0; padding: 0; }
+body { overflow-x: clip; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+.page {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+}
+
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--heading);
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.script {
+  font-family: var(--script);
+  font-weight: 400;
+  color: var(--heading);
+}
+
+.subhead {
+  font-family: var(--display);
+  text-transform: uppercase;
+  color: var(--heading);
+  letter-spacing: 0.04em;
+  font-size: 20px;
+  margin: 0 0 18px;
+}
+
+
+
+/* Phones and small tablets: portrait artwork */
+@media (max-width: 860px) {
+
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.35s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.reveal { animation: rise 0.9s ease both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}

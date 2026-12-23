@@ -1,0 +1,101 @@
+/* Admin area. Everything sits under .admin so the rest of the site is unaffected. */
+.admin {
+  --a-brown: var(--wedding); /* #59402B */
+  --a-brown-dark: #46321f;
+  --a-text: #4a3a2c;
+  --a-muted: #8a7f6f;
+  --a-line: #e0dacb;
+  --a-line-strong: #8f7a63;
+  --a-paper: #fbf9f3;
+  --a-danger: #9a3b2e;
+  font-family: 'Alegreya Sans', var(--menu), sans-serif;
+  font-size: 17px;
+  color: var(--a-text);
+  line-height: 1.4;
+}
+.admin p { margin: 0; }
+.admin h1 {
+  margin: 0;
+  font-family: 'Alegreya Sans', sans-serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  color: var(--a-brown);
+}
+.admin .label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--a-muted);
+}
+.admin label { display: flex; flex-direction: column; gap: 8px; }
+
+/* Text fields: just an underline. Boxed fields: add .boxed */
+.admin input {
+  width: 100%;
+  height: 46px;
+  padding: 0 2px;
+  font: inherit;
+  color: var(--a-text);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--a-line-strong);
+  border-radius: 0;
+}
+.admin input::placeholder { color: #9c9284; }
+.admin input.boxed { padding: 0 12px; border: 1px solid var(--a-line-strong); text-align: center; background: transparent; }
+.admin input:focus-visible { outline: none; border-color: var(--a-brown); box-shadow: 0 1px 0 var(--a-brown); }
+.admin input.boxed:focus-visible { box-shadow: 0 0 0 1px var(--a-brown); }
+
+.admin .btn {
+  height: 46px;
+  padding: 0 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--a-brown);
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+}
+.admin .btn:hover { background: var(--a-brown-dark); }
+.admin .btn:disabled { opacity: 0.6; cursor: wait; }
+.admin .btn.outline { color: var(--a-brown); background: transparent; border: 1px solid var(--a-line-strong); }
+.admin .btn.outline:hover { background: rgba(89, 64, 43, 0.06); }
+.admin .btn.danger { background: var(--a-danger); }
+.admin .btn.danger:hover { background: #7d2f24; }
+.admin .btn.outline.danger { color: var(--a-danger); background: transparent; border-color: #c9a39b; }
+
+.admin a,
+.admin .link {
+  padding: 0;
+  font: inherit;
+  color: var(--a-brown);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.admin a:hover,
+.admin .link:hover { color: var(--a-brown-dark); }
+.admin .link.danger { color: var(--a-danger); }
+.admin .link:disabled { opacity: 0.6; cursor: wait; }
+.admin .error { color: var(--a-danger); }
+.admin .empty { color: var(--a-muted); text-align: center; padding: 40px 0; }
+.admin .rule { border: 0; border-top: 1px solid var(--a-line); margin: 0; }
+
+.admin .scroll { overflow-x: auto; }
+.admin table { width: 100%; border-collapse: collapse; }
+.admin th,
+.admin td { padding: 12px; text-align: left; border-bottom: 1px solid var(--a-line); white-space: nowrap; }
+.admin th { font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--a-muted); font-weight: 400; }
+.admin tbody tr:hover { background: rgba(89, 64, 43, 0.03); }
+.admin .right { text-align: right; }
+.admin .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14.5px; letter-spacing: 0.04em; }

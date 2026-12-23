@@ -1,0 +1,22 @@
+/**
+ * What guests can order, and the order deadline. The Aso Ebi page shows the same
+ * items; the server works out titles and the total from this list, so prices can't
+ * be changed from the browser.
+ */
+export const ASOEBI_ITEMS = {
+  w: { title: 'For Women', price: 150_000 },
+  g: { title: 'Jacob Gele', price: 35_000 },
+  m10: { title: 'For Men — 10 Yards', price: 400_000 },
+  m5: { title: 'For Men — 5 Yards', price: 200_000 },
+  f: { title: 'Fila', price: 10_000 },
+} as const
+
+export type AsoebiItemId = keyof typeof ASOEBI_ITEMS
+export const ASOEBI_ITEM_IDS = Object.keys(ASOEBI_ITEMS) as AsoebiItemId[]
+export const MAX_QTY = 5
+
+/** Orders close at the end of 31 January 2027, Lagos time. ASOEBI_DEADLINE overrides it. */
+export const DEFAULT_DEADLINE = '2027-01-31T23:59:59+01:00'
+
+/** Proof of payment: JPG, PNG or PDF up to 1 MB. */
+export const MAX_PROOF_BYTES = 1024 * 1024
