@@ -1,3 +1,5 @@
+# Production: only nginx is reachable from outside, on port 80.
+# For local work, add docker-compose.dev.yml (see the note in that file).
 services:
   db:
     image: postgres:17-alpine
@@ -7,9 +9,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?set it in .env}
     volumes:
       - db-data:/var/lib/postgresql/data
-    # Reachable from this machine only, for migrations, tests and npm run dev.
-    ports:
-      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    # No published port: only the server container can reach the database.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U wedding -d wedding"]
       interval: 5s
@@ -38,7 +38,7 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
     ports:
-      - "127.0.0.1:${WEB_PORT:-8090}:80"
+      - "80:80"
     depends_on:
       - server
     restart: unless-stopped
