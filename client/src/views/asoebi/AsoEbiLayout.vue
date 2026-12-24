@@ -1,12 +1,15 @@
 <script setup>
-import { ref, watch, onMounted } from 'vue'
+import { ref, reactive, computed, watch, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 
 const OFFLINE = 'We couldn’t reach the server. Please check your connection and try again.'
 
 const route = useRoute()
-// Only the Groomsmen and Bridesmaid pages (meta.password) need the password; it opens both.
-const state = ref('loading') // loading | locked | open
+// The Groomsmen and Bridesmaid pages each need their own password. meta.password says
+// which form a page is ('men' or 'women'); the General page has none.
+const form = computed(() => route.meta.password)
+const loading = ref(true)
+const unlocked = reactive({ men: false, women: false })
 const password = ref('')
 const error = ref('')
 const checking = ref(false)
@@ -20,29 +23,32 @@ onMounted(async () => {
   loadFonts()
   try {
     const res = await fetch('/api/asoebi/access')
-    const data = res.ok ? await res.json() : null
-    state.value = data?.unlocked ? 'open' : 'locked'
+    if (res.ok) Object.assign(unlocked, await res.json())
   } catch {
-    state.value = 'locked'
+    // Treated as locked; entering the password will say if the server can't be reached.
+  } finally {
+    loading.value = false
   }
 })
 
 async function unlock() {
   if (!password.value) return (error.value = 'Please enter the password.')
+  const opening = form.value // they may switch pages before the answer comes
   checking.value = true
   error.value = ''
   try {
     const res = await fetch('/api/asoebi/access', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: password.value }),
+      body: JSON.stringify({ form: opening, password: password.value }),
     })
     if (res.ok) {
-      password.value = ''
-      state.value = 'open'
+      unlocked[opening] = true
+      if (form.value === opening) password.value = ''
       return
     }
     const data = await res.json().catch(() => null)
+    if (form.value !== opening) return
     // 401 is a wrong password, 429 too many tries; anything else isn't the guest's doing.
     error.value = [401, 429].includes(res.status) && data?.message ? data.message : OFFLINE
   } catch {
@@ -68,13 +74,21 @@ function loadFonts() {
 <template>
   <div class="asoebi-pages">
     <nav class="tabs" aria-label="Aso Ebi">
+      <RouterLink to="/aso-ebi">General</RouterLink>
       <RouterLink to="/aso-ebi/men">Groomsmen</RouterLink>
       <RouterLink to="/aso-ebi/women">Bridesmaid</RouterLink>
     </nav>
 
-    <RouterView v-if="!route.meta.password || state === 'open'" />
+    <!-- Keyed, so the two password forms (one component) each load their own details -->
+    <RouterView
+      v-if="!form || unlocked[form]"
+      :key="route.path"
+      v-slot="{ Component }"
+    >
+      <component :is="Component" v-on="form ? { locked: () => (unlocked[form] = false) } : {}" />
+    </RouterView>
 
-    <div v-else-if="state === 'locked'" class="card">
+    <div v-else-if="!loading" class="card">
       <h1>{{ route.name }}</h1>
       <form novalidate @submit.prevent="unlock">
         <label class="field">
@@ -128,7 +142,7 @@ button {
   cursor: pointer;
 }
 .tabs a:hover,
-.tabs a.router-link-active,
+.tabs a.router-link-exact-active,
 button { background: var(--a-ink); color: var(--a-card); }
 button:disabled { opacity: 0.6; cursor: default; }
 
@@ -147,8 +161,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .field input:focus { border-color: var(--a-ink); box-shadow: 0 0 0 3px rgba(91, 98, 54, 0.15); }
 .error { color: var(--a-err); font-size: 14px; }
 
-@media (max-width: 400px) {
-  .tabs { gap: 8px; }
-  .tabs a { padding: 0 10px; font-size: 14px; letter-spacing: 0.12em; }
+@media (max-width: 520px) {
+  .tabs { gap: 8px; padding: 32px 12px 0; }
+  .tabs a { flex: 1 1 auto; min-width: 0; padding: 0 6px; font-size: 13px; letter-spacing: 0.06em; }
 }
 </style>

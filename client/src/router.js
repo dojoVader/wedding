@@ -13,13 +13,13 @@ export const routes = [
   {
     path: '/aso-ebi',
     name: 'Aso Ebi',
-    // Shows the Groomsmen / Bridesmaid links above the page, and asks for the password on those two
+    // Shows the General / Groomsmen / Bridesmaid links above the page, and asks for a password on the last two (meta.password names the form it opens)
     component: () => import('./views/asoebi/AsoEbiLayout.vue'),
     meta: { page: 'aso-ebi' },
     children: [
       { path: '', name: 'Aso Ebi order', component: () => import('./views/AsoEbi.vue') },
-      { path: 'men', name: 'Groomsmen Aso Ebi', component: () => import('./views/asoebi/AsoEbiMen.vue'), meta: { password: true } },
-      { path: 'women', name: 'Bridesmaid Aso Ebi', component: () => import('./views/asoebi/AsoEbiWomen.vue'), meta: { password: true } },
+      { path: 'men', name: 'Groomsmen Aso Ebi', component: () => import('./views/asoebi/AsoEbiParty.vue'), props: { form: 'men' }, meta: { password: 'men' } },
+      { path: 'women', name: 'Bridesmaid Aso Ebi', component: () => import('./views/asoebi/AsoEbiParty.vue'), props: { form: 'women' }, meta: { password: 'women' } },
     ],
   },
   // The homepage, scrolled down to its RSVP form

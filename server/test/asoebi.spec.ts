@@ -120,36 +120,73 @@ describe('Aso Ebi orders', () => {
     assert.deepEqual((await http.get('/api/admin/asoebi/orders').set('Cookie', cookie)).body, [])
   })
 
-  it('opens the Aso Ebi pages with the shared password', async () => {
-    const unlocked = async (c = '') => (await http.get('/api/asoebi/access').set('Cookie', c).expect(200)).body.unlocked
-    assert.equal(await unlocked(), false)
-    for (const body of [{ password: 'nope' }, { password: '' }, { password: ['family'] }, {}])
+  /** Enters a form's password and returns the cookie it earns. */
+  const enter = async (form: string, password: string) => {
+    const res = await http.post('/api/asoebi/access').send({ form, password }).expect(204)
+    return ([] as string[]).concat(res.headers['set-cookie']!)[0].split(';')[0]
+  }
+
+  it('opens each protected form with its own password only', async () => {
+    const access = async (c = '') => (await http.get('/api/asoebi/access').set('Cookie', c).expect(200)).body
+    assert.deepEqual(await access(), { men: false, women: false })
+    for (const body of [
+      { form: 'men', password: 'brides' },
+      { form: 'women', password: 'grooms' },
+      { form: 'men', password: '' },
+      { form: 'men', password: ['grooms'] },
+      { form: 'men' },
+    ])
       assert.equal((await http.post('/api/asoebi/access').send(body).expect(401)).body.message, 'Incorrect password.')
+    await http.post('/api/asoebi/access').send({ password: 'grooms' }).expect(400)
 
-    const res = await http.post('/api/asoebi/access').send({ password: 'family' }).expect(204)
-    const access = ([] as string[]).concat(res.headers['set-cookie']!)[0].split(';')[0]
-    assert.equal(await unlocked(access), true)
+    const men = await enter('men', 'grooms')
+    const women = await enter('women', 'brides')
+    assert.deepEqual(await access(men), { men: true, women: false })
+    assert.deepEqual(await access(women), { men: false, women: true })
+    assert.deepEqual(await access(`${men}; ${women}`), { men: true, women: true })
 
-    // A made-up or altered cookie doesn't work.
-    const [expires, signature] = access.split('=')[1].split('.')
-    assert.equal(await unlocked(`asoebi_access=${Number(expires) + 1000}.${signature}`), false)
-    assert.equal(await unlocked(`asoebi_access=${expires}`), false)
+    // A made-up or altered cookie, or one form's token used for the other, doesn't work.
+    const token = men.split('=')[1]
+    const [expires, signature] = token.split('.')
+    for (const c of [
+      `asoebi_access_men=${Number(expires) + 1000}.${signature}`,
+      `asoebi_access_men=${expires}`,
+      `asoebi_access_women=${token}`,
+    ])
+      assert.deepEqual(await access(c), { men: false, women: false })
   })
 
-  it('takes groomsmen and bridesmaid orders only with the password, and lists them apart', async () => {
+  it('shows the groomsmen and bridesmaid forms only with their own password', async () => {
+    const cookies = { men: await enter('men', 'grooms'), women: await enter('women', 'brides') }
+    for (const [form, other] of [['men', 'women'], ['women', 'men']] as const) {
+      const res = await http.get(`/api/asoebi/forms/${form}`).expect(401)
+      assert.deepEqual(Object.keys(res.body).sort(), ['error', 'message', 'statusCode'])
+      await http.get(`/api/asoebi/forms/${form}`).set('Cookie', cookies[other]).expect(401)
+    }
+    const get = async (form: 'men' | 'women') =>
+      (await http.get(`/api/asoebi/forms/${form}`).set('Cookie', cookies[form]).expect(200)).body
+    const men = await get('men')
+    assert.deepEqual(men.items, [{ id: 'gm', title: 'Aso ebi + Fila', price: 150_000, desc: 'For groomsmen' }])
+    assert.equal(men.account.number, '0041444577')
+    assert.deepEqual((await get('women')).items.map((i: { id: string }) => i.id), ['bm'])
+    await http.get('/api/asoebi/forms/other').set('Cookie', cookies.men).expect(400)
+  })
+
+  it('takes groomsmen and bridesmaid orders only with their own password, and lists them apart', async () => {
     const men = { form: 'men', items: JSON.stringify([{ id: 'gm', qty: 2 }]) }
     const women = { form: 'women', items: JSON.stringify([{ id: 'bm', qty: 1 }]) }
+    const menCookie = await enter('men', 'grooms')
+    const womenCookie = await enter('women', 'brides')
     await order(men).expect(401)
-    await order(women).set('Cookie', 'asoebi_access=1.x').expect(401)
+    await order(men).set('Cookie', womenCookie).expect(401)
+    await order(women).set('Cookie', menCookie).expect(401)
 
-    const res = await http.post('/api/asoebi/access').send({ password: 'family' }).expect(204)
-    const access = ([] as string[]).concat(res.headers['set-cookie']!)[0].split(';')[0]
-    assert.equal((await order(men).set('Cookie', access).expect(201)).body.total, 300_000)
-    assert.equal((await order(women).set('Cookie', access).expect(201)).body.total, 100_000)
+    assert.equal((await order(men).set('Cookie', menCookie).expect(201)).body.total, 300_000)
+    assert.equal((await order(women).set('Cookie', womenCookie).expect(201)).body.total, 100_000)
     await order().expect(201)
 
     // Each form sells only its own items.
-    await order({ ...men, items: women.items }).set('Cookie', access).expect(400)
+    await order({ ...men, items: women.items }).set('Cookie', menCookie).expect(400)
     await order({ items: men.items }).expect(400)
     await order({ form: 'other' }).expect(400)
 

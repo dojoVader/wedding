@@ -29,6 +29,17 @@ export const ASOEBI_FORMS = {
 export type AsoebiForm = keyof typeof ASOEBI_FORMS
 export const ASOEBI_FORM_IDS = Object.keys(ASOEBI_FORMS) as AsoebiForm[]
 
+/**
+ * What the two password-protected forms show. It is sent only to visitors who have entered
+ * the password (GET /api/asoebi/forms/:form), so it must not be copied into the website.
+ */
+const PARTY_ACCOUNT = { name: 'Odunyemi Abiola', bank: 'Access Bank', number: '0041444577' }
+export const PARTY_FORMS = {
+  men: { title: 'Groomsmen Asoebi', items: [{ id: 'gm', ...ASOEBI_ITEMS.gm, desc: 'For groomsmen' }], account: PARTY_ACCOUNT },
+  women: { title: 'Bridesmaid Asoebi', items: [{ id: 'bm', ...ASOEBI_ITEMS.bm, desc: 'For bridesmaids' }], account: PARTY_ACCOUNT },
+} as const
+export type PartyForm = keyof typeof PARTY_FORMS
+
 export const MAX_QTY = 5
 
 /** Orders close at the end of 31 January 2027, Lagos time. ASOEBI_DEADLINE overrides it. */

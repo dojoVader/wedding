@@ -110,7 +110,7 @@ async function submit() {
     <div class="card">
       <div class="intro">
         <p class="eyebrow">Kindly RSVP with your details</p>
-        <h2 id="rsvp-title" class="display">Will you<br />join us?</h2>
+        <h2 id="rsvp-title" class="display">Will you join us?</h2>
         <p class="lead">
              One RSVP per person, please. Once you select “Joyfully accepts,” you can let us know which side of the family/couple you’re attending for.
         </p>
@@ -139,7 +139,7 @@ async function submit() {
         <div class="row">
           <label class="field">
             <span class="label">Full name</span>
-            <input v-model="form.name" placeholder="Alabi Johnson" autocomplete="name" required />
+            <input v-model="form.name" placeholder="John Doe" autocomplete="name" required />
           </label>
           <label class="field">
             <span class="label">Email</span>
@@ -229,7 +229,7 @@ async function submit() {
 .eyebrow { font-size: 13px; letter-spacing: 0.3em; margin: 0 0 24px; }
 .label { display: block; font-size: 12px; letter-spacing: 0.12em; margin-bottom: 8px; padding: 0; }
 .label em { font-style: italic; text-transform: none; letter-spacing: 0.02em; }
-h2 { font-size: clamp(44px, 6vw, 64px); margin-bottom: 28px; }
+h2 { font-size: clamp(22px, 6vw, 34px); margin-bottom: 28px; }
 .lead { font-family: var(--menu); font-size: 19px; line-height: 1.6; margin: 0; }
 
 .fields { display: flex; flex-direction: column; gap: 22px; }

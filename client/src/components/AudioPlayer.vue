@@ -135,7 +135,7 @@ button {
   font-size: 14px;
   letter-spacing: 0.02em;
   color: var(--cream);
-  background: rgba(89, 64, 43, 0.85); /* --wedding */
+  background: var(--olive);
   border: 0;
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(89, 64, 43, 0.18);

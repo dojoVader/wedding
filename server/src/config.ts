@@ -1,6 +1,6 @@
 // Checked once at startup by ConfigModule, so a missing setting stops the server
 // with a clear message instead of failing later on the first database query.
-const REQUIRED = ['ADMIN_USERNAME', 'ADMIN_PASSWORD', 'ASOEBI_PASSWORD', 'DB_PASSWORD']
+const REQUIRED = ['ADMIN_USERNAME', 'ADMIN_PASSWORD', 'ASOEBI_GROOMSMEN_PASSWORD', 'ASOEBI_BRIDESMAID_PASSWORD', 'DB_PASSWORD']
 
 export function validateEnv(env: Record<string, unknown>) {
   const missing = REQUIRED.filter((key) => !env[key])

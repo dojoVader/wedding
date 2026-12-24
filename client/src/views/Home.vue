@@ -1,5 +1,8 @@
 <script setup>
 import { img } from '../assets'
+import CountDown from '../components/CountDown.vue'
+import VenueMap from '../components/VenueMap.vue'
+import AsoebiSection from '../components/AsoebiSection.vue'
 import RsvpSection from '../components/RsvpSection.vue'
 </script>
 
@@ -14,6 +17,8 @@ import RsvpSection from '../components/RsvpSection.vue'
         </div>
       </div>
     </section>
+
+    <CountDown />
 
     <section class="welcome page">
       <div class="welcome-inner">
@@ -33,6 +38,8 @@ import RsvpSection from '../components/RsvpSection.vue'
       </div>
     </section>
 
+    <VenueMap />
+    <AsoebiSection />
     <RsvpSection />
   </div>
 </template>
@@ -43,6 +50,7 @@ import RsvpSection from '../components/RsvpSection.vue'
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(var(--cream), #c1baba);
 }
 .names {
   display: flex;
