@@ -15,7 +15,7 @@ import {
   Min,
   ValidateNested,
 } from 'class-validator'
-import { ASOEBI_ITEM_IDS, MAX_QTY, type AsoebiItemId } from '../../catalogue.js'
+import { ASOEBI_FORM_IDS, ASOEBI_ITEM_IDS, MAX_QTY, type AsoebiForm, type AsoebiItemId } from '../../catalogue.js'
 
 function toInternational(raw: string): string {
   const s = raw.replace(/[^\d+]/g, '')
@@ -45,6 +45,10 @@ export class AsoebiItemDto {
  * field is text; `items` is a JSON list like [{"id":"w","qty":2}].
  */
 export class CreateAsoebiOrderDto {
+  @IsOptional()
+  @IsIn(ASOEBI_FORM_IDS, { message: 'Please refresh the page and try again.' })
+  form: AsoebiForm = 'guest'
+
   @Transform(trim)
   @IsString({ message: 'Please enter your name.' })
   @IsNotEmpty({ message: 'Please enter your name.' })

@@ -10,7 +10,18 @@ export const routes = [
   { path: '/story', name: 'Story', component: Story},
   { path: '/schedule', name: 'Wedding Schedule', component: Schedule },
   { path: '/details', name: 'Details', component: Details },
-  { path: '/aso-ebi', name: 'Aso Ebi', component: () => import('./views/AsoEbi.vue') },
+  {
+    path: '/aso-ebi',
+    name: 'Aso Ebi',
+    // Shows the Groomsmen / Bridesmaid links above the page, and asks for the password on those two
+    component: () => import('./views/asoebi/AsoEbiLayout.vue'),
+    meta: { page: 'aso-ebi' },
+    children: [
+      { path: '', name: 'Aso Ebi order', component: () => import('./views/AsoEbi.vue') },
+      { path: 'men', name: 'Groomsmen Aso Ebi', component: () => import('./views/asoebi/AsoEbiMen.vue'), meta: { password: true } },
+      { path: 'women', name: 'Bridesmaid Aso Ebi', component: () => import('./views/asoebi/AsoEbiWomen.vue'), meta: { password: true } },
+    ],
+  },
   // The homepage, scrolled down to its RSVP form
   { path: '/rsvp', name: 'RSVP', component: Home, meta: { page: 'home', scrollTo: '#rsvp' } },
 
@@ -28,7 +39,24 @@ const router = createRouter({
       children: [
         { path: '', name: 'Admin', component: () => import('./views/admin/AdminFamilies.vue') },
         { path: 'families/:id(\\d+)', name: 'Admin family', component: () => import('./views/admin/AdminFamily.vue') },
-        { path: 'asoebi', name: 'Admin Aso Ebi', component: () => import('./views/admin/AdminAsoebi.vue') },
+        {
+          path: 'asoebi',
+          name: 'Admin Aso Ebi',
+          component: () => import('./views/admin/AdminAsoebi.vue'),
+          props: { form: 'guest', title: 'Aso Ebi' },
+        },
+        {
+          path: 'asoebi/men',
+          name: 'Admin Groomsmen Aso Ebi',
+          component: () => import('./views/admin/AdminAsoebi.vue'),
+          props: { form: 'men', title: 'Groomsmen Aso Ebi' },
+        },
+        {
+          path: 'asoebi/women',
+          name: 'Admin Bridesmaid Aso Ebi',
+          component: () => import('./views/admin/AdminAsoebi.vue'),
+          props: { form: 'women', title: 'Bridesmaid Aso Ebi' },
+        },
         {
           path: 'gallery',
           name: 'Admin gallery',

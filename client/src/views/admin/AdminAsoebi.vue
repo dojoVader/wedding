@@ -2,6 +2,11 @@
 import { ref, computed, inject, onMounted, nextTick } from 'vue'
 import { adminApi, SignedOut } from '../../admin/api'
 
+const props = defineProps({
+  form: { type: String, required: true }, // guest | men | women
+  title: { type: String, required: true },
+})
+
 const signedOut = inject('signedOut')
 
 const STATUSES = [
@@ -44,7 +49,7 @@ function fail(err, target = error) {
 
 async function load() {
   try {
-    orders.value = await adminApi('asoebi/orders')
+    orders.value = await adminApi(`asoebi/orders?form=${props.form}`)
   } catch (err) {
     fail(err)
   }
@@ -100,7 +105,7 @@ async function remove(o) {
 
 <template>
   <section class="page-body">
-    <h1>Aso Ebi</h1>
+    <h1>{{ title }}</h1>
 
     <p v-if="error" class="error" role="alert">{{ error }}</p>
 
@@ -127,7 +132,7 @@ async function remove(o) {
         </div>
       </div>
 
-      <p v-if="!orders.length" class="empty">No orders yet. They appear here as guests fill in the Aso Ebi form.</p>
+      <p v-if="!orders.length" class="empty">No orders yet. They appear here as people fill in the form.</p>
       <p v-else-if="!shown.length" class="empty">No {{ statusLabel(filter).toLowerCase() }} orders.</p>
       <div v-else class="scroll">
         <table>

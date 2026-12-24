@@ -22,6 +22,7 @@ services:
     environment:
       ADMIN_USERNAME: ${ADMIN_USERNAME:?set it in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set it in .env}
+      ASOEBI_PASSWORD: ${ASOEBI_PASSWORD:?set it in .env}
       DB_HOST: db
       DB_PORT: 5432
       DB_PASSWORD: ${DB_PASSWORD:?set it in .env}

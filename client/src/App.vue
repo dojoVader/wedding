@@ -16,7 +16,7 @@ import playlist from './playlist'
   <main>
     <RouterView v-slot="{ Component, route }">
       <Transition name="fade" mode="out-in">
-        <!-- Routes that show the same page (Home and RSVP) share a key, so switching between them only scrolls -->
+        <!-- Routes that show the same page (Home and RSVP, the Aso Ebi pages) share a key, so switching between them doesn't reload it -->
         <component :is="Component" :key="route.meta.admin ? 'admin' : route.meta.page || route.path" />
       </Transition>
     </RouterView>

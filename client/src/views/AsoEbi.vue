@@ -1,25 +1,36 @@
 <script setup>
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed } from 'vue'
 
-// Shown on the form. The server has the same list (server/src/asoebi/catalogue.ts)
-// and works out the real total from it.
-const ITEMS = [
-  { id: 'w', title: 'For Women', desc: 'Aso ebi with Jacob head tie', price: 150000 },
-  { id: 'g', title: 'Jacob Gele', desc: 'Head tie only', price: 35000 },
-  { id: 'm10', title: 'For Men — 10 Yards', desc: 'With fila', price: 400000 },
-  { id: 'm5', title: 'For Men — 5 Yards', desc: 'With fila', price: 200000 },
-  { id: 'f', title: 'Fila', desc: 'Cap only', price: 10000 },
-]
+// The order form. By default it is everyone's; the groomsmen and bridesmaid pages pass
+// their own item and account. The server has the same items (server/src/asoebi/catalogue.ts)
+// and works out the real total from them.
+const props = defineProps({
+  form: { type: String, default: 'guest' }, // guest | men | women
+  title: { type: String, default: 'Asoebi' },
+  items: {
+    type: Array,
+    default: () => [
+      { id: 'w', title: 'For Women', desc: 'Aso ebi with Jacob head tie', price: 150000 },
+      { id: 'g', title: 'Jacob Gele', desc: 'Head tie only', price: 35000 },
+      { id: 'm10', title: 'For Men — 10 Yards', desc: 'With fila', price: 400000 },
+      { id: 'm5', title: 'For Men — 5 Yards', desc: 'With fila', price: 200000 },
+      { id: 'f', title: 'Fila', desc: 'Cap only', price: 10000 },
+    ],
+  },
+  account: {
+    type: Object,
+    default: () => ({ name: 'Adebukola Salako', bank: 'GTBank', number: '0230174101' }),
+  },
+})
 const MAX_QTY = 5
 const MAX_FILE = 1024 * 1024
 const FILE_HINT = 'JPG, PNG or PDF · max 1MB'
-const ACCOUNT = '0230174101'
 // Orders close at the end of 31 Jan 2027, Lagos time (UTC+1).
 const DEADLINE = new Date('2027-01-31T23:59:59+01:00')
 const isClosed = () => Date.now() > DEADLINE.getTime()
 const fmt = (n) => '₦' + n.toLocaleString('en-NG')
 
-const form = reactive({ name: '', phone: '', email: '', address: '' })
+const fields = reactive({ name: '', phone: '', email: '', address: '' })
 const qty = reactive({})
 const file = ref(null)
 const fileInput = ref(null)
@@ -29,19 +40,7 @@ const copied = ref(false)
 const view = ref(isClosed() ? 'closed' : 'form') // form | thanks | closed
 const submitted = ref({ firstName: '', items: [], total: 0 })
 
-const total = computed(() => ITEMS.reduce((t, i) => t + (qty[i.id] || 0) * i.price, 0))
-
-// Fonts used by this form only.
-onMounted(() => {
-  const id = 'asoebi-fonts'
-  if (document.getElementById(id)) return
-  const link = document.createElement('link')
-  link.id = id
-  link.rel = 'stylesheet'
-  link.href =
-    'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Lora:wght@400;500&display=swap'
-  document.head.appendChild(link)
-})
+const total = computed(() => props.items.reduce((t, i) => t + (qty[i.id] || 0) * i.price, 0))
 
 function bump(id, d) {
   qty[id] = Math.min(MAX_QTY, Math.max(0, (qty[id] || 0) + d))
@@ -62,17 +61,17 @@ function onFile(e) {
 
 async function copyAccount() {
   try {
-    await navigator.clipboard.writeText(ACCOUNT)
+    await navigator.clipboard.writeText(props.account.number)
   } catch {}
   copied.value = true
   setTimeout(() => (copied.value = false), 1600)
 }
 
 async function submit() {
-  const name = form.name.trim()
-  const phone = form.phone.trim()
-  const email = form.email.trim()
-  const address = form.address.trim()
+  const name = fields.name.trim()
+  const phone = fields.phone.trim()
+  const email = fields.email.trim()
+  const address = fields.address.trim()
 
   if (isClosed()) return (view.value = 'closed')
   if (!name || !phone) return (error.value = 'Please enter your name and phone number.')
@@ -85,11 +84,12 @@ async function submit() {
 
   try {
     const body = new FormData()
+    body.append('form', props.form)
     body.append('name', name)
     body.append('phone', phone)
     body.append('email', email)
     body.append('address', address)
-    body.append('items', JSON.stringify(ITEMS.filter((i) => qty[i.id]).map((i) => ({ id: i.id, qty: qty[i.id] }))))
+    body.append('items', JSON.stringify(props.items.filter((i) => qty[i.id]).map((i) => ({ id: i.id, qty: qty[i.id] }))))
     body.append('proof', file.value)
 
     const res = await fetch('/api/asoebi/orders', { method: 'POST', body })
@@ -118,7 +118,7 @@ async function submit() {
 }
 
 function reset() {
-  Object.assign(form, { name: '', phone: '', email: '', address: '' })
+  Object.assign(fields, { name: '', phone: '', email: '', address: '' })
   for (const k of Object.keys(qty)) delete qty[k]
   file.value = null
   if (fileInput.value) fileInput.value.value = ''
@@ -134,7 +134,7 @@ function reset() {
       <main class="card">
         <header class="head">
           <div class="script couple">Adeyinka &amp; Aderemi</div>
-          <h1>Asoebi - Saturday 27th, March 2027</h1>
+          <h1>{{ title }} - Saturday 27th, March 2027</h1>
           <div class="sub">Use this form for your Asoebi preference</div>
           <div class="deadline">Deadline: <strong>31st January 2027</strong></div>
         </header>
@@ -174,12 +174,12 @@ function reset() {
             <div class="sec-title"><span class="sec-num">i.</span><span class="caps">Your details</span></div>
             <label class="field">
               <span>Name *</span>
-              <input v-model="form.name" class="input" placeholder="Fullname or Nickname" autocomplete="name" required />
+              <input v-model="fields.name" class="input" placeholder="Fullname or Nickname" autocomplete="name" required />
             </label>
             <label class="field">
               <span>Phone Number *</span>
               <input
-                v-model="form.phone"
+                v-model="fields.phone"
                 class="input"
                 placeholder="WhatsApp Phone Number"
                 inputmode="tel"
@@ -190,7 +190,7 @@ function reset() {
             </label>
             <label class="field">
               <span>Email Address</span>
-              <input v-model="form.email" class="input" type="email" placeholder="you@email.com" autocomplete="email" />
+              <input v-model="fields.email" class="input" type="email" placeholder="you@email.com" autocomplete="email" />
             </label>
           </div>
 
@@ -200,7 +200,7 @@ function reset() {
             </div>
             <div class="hint tight">You can pick multiple if you are buying for more than just yourself.</div>
             <div class="items">
-              <div v-for="i in ITEMS" :key="i.id" class="item" :class="{ on: qty[i.id] }">
+              <div v-for="i in items" :key="i.id" class="item" :class="{ on: qty[i.id] }">
                 <div class="item-info">
                   <div class="item-title">{{ i.title }}</div>
                   <div class="item-desc">{{ i.desc }}</div>
@@ -220,7 +220,7 @@ function reset() {
             <label class="field" style="margin-top: 8px">
               <span>What address should it be delivered to?</span>
               <textarea
-                v-model="form.address"
+                v-model="fields.address"
                 class="input"
                 rows="3"
                 placeholder="Delivery address"
@@ -236,11 +236,11 @@ function reset() {
             </div>
             <div class="bank">
               <div class="bank-grid">
-                <span>Account name</span><span class="v">Adebukola Salako</span>
-                <span>Bank</span><span class="v">GTBank</span>
+                <span>Account name</span><span class="v">{{ account.name }}</span>
+                <span>Bank</span><span class="v">{{ account.bank }}</span>
               </div>
               <div class="acct-row">
-                <span class="acct">{{ ACCOUNT }}</span>
+                <span class="acct">{{ account.number }}</span>
                 <button class="btn-outline" type="button" @click="copyAccount">{{ copied ? 'Copied' : 'Copy' }}</button>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import type { AsoebiForm } from '../../catalogue.js'
 import type { AsoebiOrder, AsoebiOrderItem, AsoebiOrderStatus } from '../../entities/asoebi-order.entity.js'
 
 /** What a guest gets back after ordering: the order as priced by the server. */
@@ -15,6 +16,7 @@ export class AsoebiOrderResultResponse {
 export class AsoebiOrderResponse {
   id!: string
   createdAt!: Date
+  form!: AsoebiForm
   name!: string
   phone!: string
   email!: string | null
@@ -28,6 +30,7 @@ export class AsoebiOrderResponse {
     return {
       id: o.id,
       createdAt: o.createdAt,
+      form: o.form,
       name: o.name,
       phone: o.phone,
       email: o.email,

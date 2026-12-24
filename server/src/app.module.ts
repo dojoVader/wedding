@@ -15,6 +15,7 @@ import { HelloController } from './hello.controller.js'
 import { AdminController } from './admin/admin.controller.js'
 import { AuthService } from './admin/auth.service.js'
 import { AsoebiOrder } from './asoebi/entities/asoebi-order.entity.js'
+import { AsoebiAccessService } from './asoebi/asoebi-access.service.js'
 import { AsoebiService } from './asoebi/asoebi.service.js'
 import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.controller.js'
 
@@ -40,6 +41,6 @@ import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.control
     }),
   ],
   controllers: [HelloController, AdminController, RsvpController, AdminTicketsController, AsoebiController, AdminAsoebiController],
-  providers: [AuthService, TicketsService, RsvpService, AsoebiService],
+  providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService],
 })
 export class AppModule {}

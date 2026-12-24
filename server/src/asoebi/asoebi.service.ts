@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto'
 import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { Repository } from 'typeorm'
-import { ASOEBI_ITEMS, DEFAULT_DEADLINE } from './catalogue.js'
+import { ASOEBI_FORMS, ASOEBI_ITEMS, type AsoebiForm, type AsoebiItemId, DEFAULT_DEADLINE } from './catalogue.js'
 import { CreateAsoebiOrderDto } from './dto/request/create-asoebi-order.dto.js'
 import { AsoebiOrderResponse, AsoebiOrderResultResponse } from './dto/response/asoebi-order.response.js'
 import { AsoebiOrder, AsoebiOrderStatus } from './entities/asoebi-order.entity.js'
@@ -42,6 +42,9 @@ export class AsoebiService implements OnModuleInit {
 
     if (new Set(dto.items.map((i) => i.id)).size !== dto.items.length)
       throw new BadRequestException('Please list each item once.')
+    const sold: readonly AsoebiItemId[] = ASOEBI_FORMS[dto.form]
+    if (dto.items.some((i) => !sold.includes(i.id)))
+      throw new BadRequestException('One of the items isn’t on the list. Please refresh the page and try again.')
     // Titles and prices come from the server's list, never from the browser.
     const items = dto.items.map(({ id, qty }) => ({ id, qty, title: ASOEBI_ITEMS[id].title, price: ASOEBI_ITEMS[id].price }))
     const total = items.reduce((sum, i) => sum + i.qty * i.price, 0)
@@ -53,6 +56,7 @@ export class AsoebiService implements OnModuleInit {
       const order = await this.orders.save(
         this.orders.create({
           id,
+          form: dto.form,
           name: dto.name,
           phone: dto.phone,
           email: dto.email ?? null,
@@ -70,8 +74,9 @@ export class AsoebiService implements OnModuleInit {
     }
   }
 
-  async list(): Promise<AsoebiOrderResponse[]> {
-    const orders = await this.orders.find({ order: { createdAt: 'DESC' } })
+  /** Orders from one form, or all of them. */
+  async list(form?: AsoebiForm): Promise<AsoebiOrderResponse[]> {
+    const orders = await this.orders.find({ where: form ? { form } : {}, order: { createdAt: 'DESC' } })
     return orders.map(AsoebiOrderResponse.from)
   }
 

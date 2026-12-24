@@ -120,6 +120,48 @@ describe('Aso Ebi orders', () => {
     assert.deepEqual((await http.get('/api/admin/asoebi/orders').set('Cookie', cookie)).body, [])
   })
 
+  it('opens the Aso Ebi pages with the shared password', async () => {
+    const unlocked = async (c = '') => (await http.get('/api/asoebi/access').set('Cookie', c).expect(200)).body.unlocked
+    assert.equal(await unlocked(), false)
+    for (const body of [{ password: 'nope' }, { password: '' }, { password: ['family'] }, {}])
+      assert.equal((await http.post('/api/asoebi/access').send(body).expect(401)).body.message, 'Incorrect password.')
+
+    const res = await http.post('/api/asoebi/access').send({ password: 'family' }).expect(204)
+    const access = ([] as string[]).concat(res.headers['set-cookie']!)[0].split(';')[0]
+    assert.equal(await unlocked(access), true)
+
+    // A made-up or altered cookie doesn't work.
+    const [expires, signature] = access.split('=')[1].split('.')
+    assert.equal(await unlocked(`asoebi_access=${Number(expires) + 1000}.${signature}`), false)
+    assert.equal(await unlocked(`asoebi_access=${expires}`), false)
+  })
+
+  it('takes groomsmen and bridesmaid orders only with the password, and lists them apart', async () => {
+    const men = { form: 'men', items: JSON.stringify([{ id: 'gm', qty: 2 }]) }
+    const women = { form: 'women', items: JSON.stringify([{ id: 'bm', qty: 1 }]) }
+    await order(men).expect(401)
+    await order(women).set('Cookie', 'asoebi_access=1.x').expect(401)
+
+    const res = await http.post('/api/asoebi/access').send({ password: 'family' }).expect(204)
+    const access = ([] as string[]).concat(res.headers['set-cookie']!)[0].split(';')[0]
+    assert.equal((await order(men).set('Cookie', access).expect(201)).body.total, 300_000)
+    assert.equal((await order(women).set('Cookie', access).expect(201)).body.total, 100_000)
+    await order().expect(201)
+
+    // Each form sells only its own items.
+    await order({ ...men, items: women.items }).set('Cookie', access).expect(400)
+    await order({ items: men.items }).expect(400)
+    await order({ form: 'other' }).expect(400)
+
+    const list = async (query = '') =>
+      (await http.get(`/api/admin/asoebi/orders${query}`).set('Cookie', cookie).expect(200)).body.map((o: { form: string }) => o.form)
+    assert.deepEqual(await list('?form=men'), ['men'])
+    assert.deepEqual(await list('?form=women'), ['women'])
+    assert.deepEqual(await list('?form=guest'), ['guest'])
+    assert.equal((await list()).length, 3)
+    await http.get('/api/admin/asoebi/orders?form=other').set('Cookie', cookie).expect(400)
+  })
+
   it('refuses orders after the deadline', async () => {
     await app.close()
     process.env.ASOEBI_DEADLINE = '2020-01-01T00:00:00Z'

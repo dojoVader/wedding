@@ -1,5 +1,5 @@
 import { Check, Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm'
-import type { AsoebiItemId } from '../catalogue.js'
+import type { AsoebiForm, AsoebiItemId } from '../catalogue.js'
 
 /** One line of an order, priced by the server when the order is placed. */
 export interface AsoebiOrderItem {
@@ -15,6 +15,7 @@ export type AsoebiOrderStatus = 'new' | 'confirmed' | 'delivered'
 @Entity('asoebi_orders')
 @Check('asoebi_orders_items_check', `jsonb_typeof(items) = 'array' AND jsonb_array_length(items) > 0`)
 @Check('asoebi_orders_total_check', 'total > 0')
+@Check('asoebi_orders_form_check', `form IN ('guest', 'men', 'women')`)
 @Check('asoebi_orders_status_check', `status IN ('new', 'confirmed', 'delivered')`)
 export class AsoebiOrder {
   @PrimaryGeneratedColumn('uuid')
@@ -22,6 +23,10 @@ export class AsoebiOrder {
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date
+
+  // Which form it came from: everyone's, the groomsmen's (men) or the bridesmaids' (women).
+  @Column({ length: 20, default: 'guest' })
+  form!: AsoebiForm
 
   @Column({ length: 200 })
   name!: string

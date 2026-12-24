@@ -13,7 +13,9 @@ const busy = ref(false)
 
 const NAV = [
   { to: '/admin', label: 'Family Invitations', match: (p) => p === '/admin' || p.startsWith('/admin/families') },
-  { to: '/admin/asoebi', label: 'Aso Ebi', match: (p) => p.startsWith('/admin/asoebi') },
+  { to: '/admin/asoebi', label: 'Aso Ebi', match: (p) => p === '/admin/asoebi' },
+  { to: '/admin/asoebi/men', label: 'Groomsmen Aso Ebi', match: (p) => p === '/admin/asoebi/men' },
+  { to: '/admin/asoebi/women', label: 'Bridesmaid Aso Ebi', match: (p) => p === '/admin/asoebi/women' },
   { to: '/admin/gallery', label: 'Album Gallery', match: (p) => p.startsWith('/admin/gallery') },
   { to: '/admin/wishlists', label: 'Wishlists', match: (p) => p.startsWith('/admin/wishlists') },
 ]
@@ -110,7 +112,8 @@ async function logout() {
         </div>
       </aside>
       <div class="content">
-        <RouterView />
+        <!-- Keyed, so pages sharing a component (the Aso Ebi ones) load their own orders -->
+        <RouterView :key="route.path" />
       </div>
     </template>
   </div>
