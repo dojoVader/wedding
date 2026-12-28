@@ -41,9 +41,8 @@
     <div class="block">
       <h2 class="subhead">Dress code</h2>
       <p>
-        We kindly ask guests to wear cocktail or semi-formal attire,<br />
-        preferably in any of the following colours;<br />
-        Navy, Yellow, Pink and Green.
+        We kindly ask guests to wear traditional attire.<br />
+        The colour of the day is Olive Green.
       </p>
     </div>
   </section>

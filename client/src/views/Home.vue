@@ -10,10 +10,21 @@ import RsvpSection from '../components/RsvpSection.vue'
   <div>
     <section class="hero painted">
       <div class="frame">
-        <div class="names reveal">
-          <span class="script">Adeyinka</span>
-          <span class="and">&</span>
-          <span class="script"> Aderemi</span>
+        <div class="invite reveal">
+          <p class="families">
+            The Families of
+            <strong>Adewale Adesanya &amp; Aderemi Okeowo</strong>
+          </p>
+          <p class="request">Cordially request the pleasure of your presence at the wedding ceremony of their children</p>
+          <h1 class="names">
+            <span class="script">Adeyinka Adesanya</span>
+            <span class="and">&amp;</span>
+            <span class="script">Okeowo Aderemi</span>
+          </h1>
+          <dl class="attire">
+            <div><dt>Colour</dt><dd>Olive Green / Champagne Gold</dd></div>
+
+          </dl>
         </div>
       </div>
     </section>
@@ -50,13 +61,26 @@ import RsvpSection from '../components/RsvpSection.vue'
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(var(--cream), #c1baba);
+  /* Dark olive behind the painting, so the light text is readable before it loads */
+  background: linear-gradient(rgba(44, 44, 22, 0.8), rgba(36, 32, 18, 0.86)), url('/images/garden-painting.jpg') center / cover #2c2c16;
 }
+.invite { padding: 48px 20px; text-align: center; text-wrap: balance; }
+.families,
+.request { margin: 0 auto; color: var(--cream); }
+.families {
+  font-family: var(--display);
+  font-size: clamp(16px, 1.8vw, 22px);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.families strong { display: block; margin-top: 8px; font-size: 1.25em; font-weight: 400; }
+.request { max-width: 30em; margin-top: 24px; font-family: var(--menu); font-size: clamp(16px, 1.5vw, 20px); }
 .names {
   display: flex;
   flex-direction: column;
   align-items: center;
-
+  margin: 32px 0 0;
+  font-weight: 400;
 }
 /* Desktop: give the names and player room in the hero */
 @media (min-width: 861px) {
@@ -69,14 +93,18 @@ import RsvpSection from '../components/RsvpSection.vue'
     justify-content: center;
   }
 }
-.names .script { color: var(--wedding); font-size: clamp(64px, 10vw, 130px); line-height: 1.1; }
+.names .script { color: #ecd9a8; font-size: clamp(40px, 9vw, 75px); line-height: 1.1; }
 .names .and {
   font-family: var(--display);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: clamp(16px, 1.8vw, 24px);
   margin: 10px 0 0;
+  color: #d9b055;
 }
+.attire { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; margin: 40px 0 0; font-family: var(--display); }
+.attire dt { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #d9b055; }
+.attire dd { margin: 6px 0 0; font-size: clamp(20px, 2vw, 26px); color: var(--cream); }
 
 .welcome { min-height: 120vh; }
 .welcome-inner {

@@ -13,7 +13,7 @@
   --menu: 'Andika',serif;
   --script: "Pinyon Script", cursive;
   --sans: 'Josefin Sans', sans-serif;
-  --nav-h: 44px;
+  --nav-h: 73px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
