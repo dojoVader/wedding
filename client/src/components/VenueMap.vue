@@ -1,12 +1,7 @@
 <script setup>
-const VENUE = "Marcellina's Place"
-const ADDRESS = '36 Isaac John Street, Ikeja GRA, Lagos'
-const DATE = '25th March 2027'
+import { VENUE, ADDRESS, mapUrl, directionsUrl } from '../venue'
 
-const place = encodeURIComponent(`${VENUE}, ${ADDRESS}`)
-// Google's embeddable map; it needs no API key.
-const mapUrl = `https://www.google.com/maps?q=${place}&z=16&output=embed`
-const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place}`
+const DATE = '25th March 2027'
 </script>
 
 <template>

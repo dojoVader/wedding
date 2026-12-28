@@ -1,13 +1,13 @@
 <template>
   <section class="page">
     <h1 class="title reveal">
-      <span class="script">The</span>
-      <span class="display">Details</span>
+      <span class="script">Our</span>
+      <span class="display">Story</span>
     </h1>
 
     <div class="block">
       <h2 class="subhead">Children</h2>
-      <p>This event is adults-only.<br />We appreciate your understanding.</p>
+      <p>This event is adults-only. <br />We appreciate your understanding.</p>
     </div>
 
     <div class="block">
@@ -42,7 +42,7 @@
       <h2 class="subhead">Dress code</h2>
       <p>
         We kindly ask guests to wear traditional attire.<br />
-        The colour of the day is Olive Green.
+        The colours of the day are Olive Green and Champagne Gold.
       </p>
     </div>
   </section>
@@ -50,7 +50,7 @@
 
 <style scoped>
 .title { margin: 0 0 30px; display: flex; flex-direction: column; align-items: center; }
-.title .script { font-size: 64px; line-height: 0.6; margin-left: 40px; }
+.title .script { font-size: 64px; line-height: 0.6; margin-left: 0; }
 .title .display { font-size: clamp(26px, 6vw, 80px); }
 .block { text-align: center; margin-top: 34px; }
 .block .subhead { font-size: 19px; margin-bottom: 24px; }
