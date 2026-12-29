@@ -23,7 +23,7 @@ const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIC
             The Families of
             <strong>Mr Adewale Adesanya &amp; Mrs Olubunmi Adesanya</strong>
             <span class="and">and</span>
-            <strong>Late Major Aderemi Okeowo &amp; Oluseyi Iziengbeaya</strong>
+            <strong>Late Major Aderemi Okeowo &amp; Mrs Oluseyi Iziengbeaya</strong>
           </p>
           <p class="request">Cordially request the pleasure of your presence at the wedding ceremony of their children</p>
           <h1 class="names">

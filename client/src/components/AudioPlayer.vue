@@ -136,14 +136,16 @@ button {
   letter-spacing: 0.02em;
   color: var(--cream);
   background: var(--olive-dark);
-  /* Keeps the pill visible over the olive sections of the page */
-  border: 1px solid rgba(244, 241, 232, 0.45);
+  border: 0;
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(89, 64, 43, 0.18);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+/* One colour throughout while a song plays, even with the pointer still on it */
+.is-playing button:hover { filter: none; }
 button:disabled { opacity: 0.5; cursor: default; }
-button:focus-visible { outline: 1px dotted var(--wedding); outline-offset: 3px; }
+button:focus-visible { outline: 2px solid var(--olive-dark); outline-offset: 3px; }
 
 svg { flex: none; width: 11px; height: 11px; fill: currentColor; }
 .title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
