@@ -89,8 +89,8 @@ onBeforeUnmount(unlockScroll)
   position: absolute;
   inset: 0;
   overflow: hidden auto;
-  background: #fff;
-  color: #2b2820;
+  background: var(--cream);
+  color: var(--ink);
   outline: none;
 }
 
@@ -108,7 +108,7 @@ onBeforeUnmount(unlockScroll)
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(#f3ecdf, #f1ebdb);
+  background: linear-gradient(#e6dfca, #e0d8c0);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
@@ -134,8 +134,8 @@ onBeforeUnmount(unlockScroll)
   background: radial-gradient(circle at 35% 30%, #d0a94f, #94702a);
   box-shadow: 0 3px 8px rgba(80, 60, 20, 0.35);
   color: #fffaf0;
-  font: 16px/1 'Marcellus', var(--serif);
-  letter-spacing: -0.02em;
+  font: 14px/1 var(--menu);
+  letter-spacing: -0.06em;
 }
 
 .photos { position: relative; flex: none; width: var(--w); height: calc(var(--w) * 1.24); }
@@ -157,31 +157,32 @@ onBeforeUnmount(unlockScroll)
 
 .caps {
   margin: 44px 0 0;
-  font-family: var(--serif);
+  font-family: var(--menu);
   font-size: 12px;
-  letter-spacing: 0.24em;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #6b6455;
 }
 h1 {
   margin: 12px 0 0;
-  font: 400 clamp(32px, 9vw, 56px)/1.15 'Marcellus', var(--serif);
+  font: 400 clamp(25px, 7.6vw, 48px)/1.2 var(--menu);
 }
-.and { margin: 0 0.12em; font-style: italic; color: var(--gold); }
+.and { color: var(--gold); }
 .rule { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 .rule svg { width: 12px; height: 12px; fill: var(--gold); }
 .rule::before,
 .rule::after { content: ''; width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .rule::after { transform: scaleX(-1); }
-.caps.date { margin-top: 16px; font-size: 14px; letter-spacing: 0.2em; }
+.caps.date { margin-top: 16px; font-size: 14px; letter-spacing: 0.1em; }
 
 button {
   flex: none;
   min-height: 46px;
   margin-top: 28px;
   padding: 0 34px;
-  font: 13px/1 'Marcellus', var(--serif);
-  letter-spacing: 0.18em;
+  font: 14px/1 var(--menu);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #2b2210;
   background: linear-gradient(#dcc07a, #d9b055);
