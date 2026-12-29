@@ -1,13 +1,14 @@
 <script setup>
 import { img } from '../assets'
 
+// A Yoruba traditional engagement, from the families meeting to the send-off.
 const events = [
-  { time: '1PM', label: 'ceremony', icon: 'rings.svg' },
-  { time: '2PM', label: 'drinks', icon: 'drinks.svg' },
-  { time: '4PM', label: 'cake cutting', icon: 'cake.svg' },
-  { time: '7PM', label: 'dinner', icon: 'dinner.svg' },
-  { time: '8PM', label: 'party', icon: 'party.svg' },
-  { time: '12AM', label: 'hometime', icon: 'car.svg' },
+  { time: '11AM', label: 'families meet', icon: 'kola.svg' },
+  { time: '12PM', label: 'groom’s entrance', icon: 'groom.svg' },
+  { time: '1PM', label: 'bride’s entrance', icon: 'bride.svg' },
+  { time: '1:30PM', label: 'proposal & letter', icon: 'letter.svg' },
+  { time: '2:30PM', label: 'owambe party', icon: 'drum.svg' },
+  { time: '12AM', label: 'safe journey', icon: 'danfo.svg' },
 ]
 </script>
 
@@ -17,9 +18,9 @@ const events = [
     <p class="where">Marcellina's Place<br />36 Isaac John Street, Ikeja GRA, Lagos<br />27th March 2027</p>
     <ol class="timeline">
       <li v-for="(e, i) in events" :key="e.label" class="reveal" :style="{ animationDelay: `${0.1 * i}s` }">
-        <img :src="img(`icons/${e.icon}`)" alt="" />
+        <img :src="img(`icons/engagement/${e.icon}`)" alt="" />
         <span class="time">{{ e.time }}</span>
-        <span class="script label">{{ e.label }}</span>
+        <span class="label">{{ e.label }}</span>
       </li>
     </ol>
   </section>
@@ -45,9 +46,9 @@ const events = [
   gap: 30px;
 }
 .timeline li { display: flex; flex-direction: column; align-items: center; }
-.timeline img { height: 104px; width: 104px; object-fit: contain; filter: sepia(1) saturate(1.6) hue-rotate(15deg) brightness(0.55); }
+.timeline img { height: 116px; width: 116px; object-fit: contain; }
 .time { font-family: var(--menu); color: var(--heading); font-size: 20px; margin-top: 14px; }
-.label { font-size: 26px; line-height: 1; white-space: nowrap; }
+.label { margin-top: 6px; font-family: var(--menu); color: var(--heading); font-size: 15px; line-height: 1.3; white-space: nowrap; }
 
 @media (max-width: 1100px) {
   .timeline { grid-template-columns: repeat(3, 150px); row-gap: 48px; }

@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
-// The ceremony: 27th March 2027 at 1PM, Lagos time (as on the Wedding Schedule page).
-const WEDDING = new Date('2027-03-27T13:00:00+01:00').getTime()
+// The families meet: 27th March 2027 at 11AM, Lagos time (as on the Wedding Schedule page).
+const WEDDING = new Date('2027-03-27T11:00:00+01:00').getTime()
 
 const now = ref(Date.now())
 const left = computed(() => Math.max(0, Math.floor((WEDDING - now.value) / 1000)))

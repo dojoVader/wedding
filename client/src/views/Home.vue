@@ -7,8 +7,11 @@ import GoodToKnow from '../components/GoodToKnow.vue'
 import RsvpSection from '../components/RsvpSection.vue'
 import GuestPhotos from '../components/GuestPhotos.vue'
 
-// TODO: placeholders. Put the two real RSVP numbers here before the site goes live.
-const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
+// Who guests message to RSVP. Keep the country code: WhatsApp needs it.
+const RSVP_PHONES = ['+234 806 120 8110 - Adebola Adesanya', '+234 805 909 4103 - Adetayo Okeowo']
+const RSVP_MESSAGE = 'Hello, I would like to RSVP for Adeyinka & Aderemi’s wedding on 27th March 2027.'
+// Opens a WhatsApp chat with the message already typed, for the guest to edit and send.
+const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIComponent(RSVP_MESSAGE)}`
 </script>
 
 <template>
@@ -18,7 +21,9 @@ const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
         <div class="invite reveal">
           <p class="families">
             The Families of
-            <strong>Adewale Adesanya &amp; Aderemi Okeowo</strong>
+            <strong>Mr Adewale Adesanya &amp; Mrs Olubunmi Adesanya</strong>
+            <span class="and">and</span>
+            <strong>Late Major Aderemi Okeowo &amp; Oluseyi Iziengbeaya</strong>
           </p>
           <p class="request">Cordially request the pleasure of your presence at the wedding ceremony of their children</p>
           <h1 class="names">
@@ -30,7 +35,7 @@ const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
             <div><dt>Colour</dt><dd>Olive Green / Champagne Gold</dd></div>
             <div>
               <dt>RSVP</dt>
-              <dd v-for="(n, i) in RSVP_PHONES" :key="i"><a :href="`tel:${n.replace(/[^+\d]/g, '')}`">{{ n }}</a></dd>
+              <dd v-for="(n, i) in RSVP_PHONES" :key="i"><a :href="whatsapp(n)" target="_blank" rel="noopener" :aria-label="`Message ${n} on WhatsApp`">{{ n }}</a></dd>
             </div>
           </dl>
         </div>
@@ -84,7 +89,8 @@ const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.families strong { display: block; margin-top: 8px; font-size: 1.25em; font-weight: 400; }
+.families strong { display: block; margin-top: 8px; font-size: 1.15em; font-weight: 400; }
+.families .and { display: block; margin-top: 8px; font-size: 0.85em; color: #d9b055; }
 .request { max-width: 30em; margin-top: 24px; font-family: var(--menu); font-size: clamp(16px, 1.5vw, 20px); }
 .names {
   display: flex;
@@ -104,7 +110,7 @@ const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
     justify-content: center;
   }
 }
-.names .name { font-family: var(--menu); color: #ecd9a8; font-size: clamp(30px, 5.6vw, 58px); line-height: 1.15; }
+.names .name { font-family: var(--menu); color: #ecd9a8; font-size: clamp(30px, 5.6vw, 48px); line-height: 1.15; }
 .names .and {
   font-family: var(--menu);
   text-transform: uppercase;

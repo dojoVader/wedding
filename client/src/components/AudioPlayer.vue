@@ -135,8 +135,9 @@ button {
   font-size: 14px;
   letter-spacing: 0.02em;
   color: var(--cream);
-  background: var(--olive);
-  border: 0;
+  background: var(--olive-dark);
+  /* Keeps the pill visible over the olive sections of the page */
+  border: 1px solid rgba(244, 241, 232, 0.45);
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(89, 64, 43, 0.18);
   cursor: pointer;

@@ -55,7 +55,7 @@ a { color: inherit; }
 }
 
 .display {
-  font-family: var(--display);
+  font-family: var(--menu);
   font-weight: 400;
   text-transform: uppercase;
   color: var(--heading);
@@ -71,7 +71,7 @@ a { color: inherit; }
 }
 
 .subhead {
-  font-family: var(--display);
+  font-family: var(--menu);
   text-transform: uppercase;
   color: var(--heading);
   letter-spacing: 0.04em;
