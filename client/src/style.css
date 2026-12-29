@@ -1,4 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Pinyon+Script&display=swap');
+
+/* TT2020 Base by Fredrick R. Brennan, SIL Open Font License 1.1, github.com/ctrlcctrlv/TT2020 */
+@font-face {
+  font-family: 'TT2020';
+  src: url('./assets/fonts/TT2020Base-Regular.woff2') format('woff2');
+  font-display: swap;
+}
 
 :root {
   --cream: #F4F1E8;
@@ -6,11 +13,11 @@
   --olive: #8b8947;
   --olive-dark: #6f6c33;
   --olive-deep: #5f5c3e;
-  --ink: #605d3f;
+  --ink: #4F5A2C;
   --heading: #686531;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --display: 'Forum', 'Cormorant Garamond', serif;
-  --menu: 'Andika',serif;
+  --menu: 'TT2020', 'Courier New', monospace;
   --script: "Pinyon Script", cursive;
   --sans: 'Josefin Sans', sans-serif;
   --nav-h: 73px;
@@ -77,6 +84,20 @@ a { color: inherit; }
 /* Phones and small tablets: portrait artwork */
 @media (max-width: 860px) {
 
+}
+
+/*
+ * Every button, and every link that looks like one, turns slightly darker when hovered,
+ * whatever its colour. See-through buttons get a light shade behind the text instead.
+ * The admin area has its own darker hover colours (admin.css). Only where there is a real
+ * pointer: on touch screens the hover would stay on after a tap.
+ */
+.button-link, .button-clear,
+button { transition: filter 0.2s, background-color 0.2s; }
+@media (hover: hover) {
+  .button-link:hover,
+  button:not(:disabled, .admin *):hover { filter: brightness(0.86); }
+  .button-clear:not(:disabled):hover { background-color: rgba(0, 0, 0, 0.12) !important; }
 }
 
 .fade-enter-active, .fade-leave-active { transition: opacity 0.35s ease; }

@@ -67,10 +67,11 @@
 .admin .btn:hover { background: var(--a-brown-dark); }
 .admin .btn:disabled { opacity: 0.6; cursor: wait; }
 .admin .btn.outline { color: var(--a-brown); background: transparent; border: 1px solid var(--a-line-strong); }
-.admin .btn.outline:hover { background: rgba(89, 64, 43, 0.06); }
+.admin .btn.outline:hover { background: rgba(89, 64, 43, 0.12); }
 .admin .btn.danger { background: var(--a-danger); }
 .admin .btn.danger:hover { background: #7d2f24; }
 .admin .btn.outline.danger { color: var(--a-danger); background: transparent; border-color: #c9a39b; }
+.admin .btn.outline.danger:hover { background: rgba(125, 47, 36, 0.12); }
 
 .admin a,
 .admin .link {

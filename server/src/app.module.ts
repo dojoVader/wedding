@@ -18,6 +18,9 @@ import { AsoebiOrder } from './asoebi/entities/asoebi-order.entity.js'
 import { AsoebiAccessService } from './asoebi/asoebi-access.service.js'
 import { AsoebiService } from './asoebi/asoebi.service.js'
 import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.controller.js'
+import { GuestPhoto } from './photos/entities/guest-photo.entity.js'
+import { PhotosService } from './photos/photos.service.js'
+import { AdminPhotosController, PhotosController } from './photos/photos.controller.js'
 
 @Module({
   imports: [
@@ -32,7 +35,7 @@ import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.control
         migrationsRun: true,
       }),
     }),
-    TypeOrmModule.forFeature([Session, Family, Ticket, Rsvp, AsoebiOrder]),
+    TypeOrmModule.forFeature([Session, Family, Ticket, Rsvp, AsoebiOrder, GuestPhoto]),
     // Applied where ThrottlerGuard is used: 5 per minute per IP by default
     // (admin login); the RSVP form overrides it with @Throttle.
     ThrottlerModule.forRoot({
@@ -40,7 +43,16 @@ import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.control
       errorMessage: 'Too many attempts. Please wait a moment and try again.',
     }),
   ],
-  controllers: [HelloController, AdminController, RsvpController, AdminTicketsController, AsoebiController, AdminAsoebiController],
-  providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService],
+  controllers: [
+    HelloController,
+    AdminController,
+    RsvpController,
+    AdminTicketsController,
+    AsoebiController,
+    AdminAsoebiController,
+    PhotosController,
+    AdminPhotosController,
+  ],
+  providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService, PhotosService],
 })
 export class AppModule {}

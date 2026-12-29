@@ -10,7 +10,7 @@ const CATEGORIES = [
   <section class="asoebi-band" aria-labelledby="asoebi-title">
     <h2 id="asoebi-title"><RouterLink to="/aso-ebi" class="">Purchase Asoebi</RouterLink></h2>
     <nav class="categories" aria-label="Asoebi categories">
-      <RouterLink v-for="c in CATEGORIES" :key="c.to" :to="c.to">{{ c.label }}</RouterLink>
+      <RouterLink v-for="c in CATEGORIES" :key="c.to" :to="c.to" class="button-link button-clear">{{ c.label }}</RouterLink>
     </nav>
   </section>
 </template>
@@ -24,12 +24,12 @@ const CATEGORIES = [
   margin: 0 0 40px; /* joins the map section above */
   padding: 48px 20px;
   background: var(--olive-dark);
-  font-family: var(--serif);
+  font-family: var(--menu);
 }
-a { color: var(--cream); text-decoration: none; transition: background 0.2s, color 0.2s; }
+a { color: var(--cream); text-decoration: none; }
 a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 
-h2 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1; }
+h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1; }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -46,13 +46,12 @@ h2 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1; }
   place-items: center;
   /* min-height: 34px; */
   padding: 5%;
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 400;
   color: var(--cream);
   border-radius: 94px;
   border: 1px solid gold;
 }
-.categories a:hover { background: #fffdf7; color: var(--olive-deep); }
 
 @media (max-width: 560px) {
   .categories { grid-template-columns: 1fr; gap: 12px; }

@@ -6,6 +6,7 @@ import { Family } from '../tickets/entities/family.entity.js'
 import { Ticket } from '../tickets/entities/ticket.entity.js'
 import { Rsvp } from '../tickets/entities/rsvp.entity.js'
 import { AsoebiOrder } from '../asoebi/entities/asoebi-order.entity.js'
+import { GuestPhoto } from '../photos/entities/guest-photo.entity.js'
 
 type Env = (key: string) => string | undefined
 
@@ -21,7 +22,7 @@ export function dataSourceOptions(env: Env = (key) => process.env[key]): DataSou
     username: env('DB_USER') || 'wedding',
     password: env('DB_PASSWORD'),
     database: env('DB_NAME') || 'wedding',
-    entities: [Session, Family, Ticket, Rsvp, AsoebiOrder],
+    entities: [Session, Family, Ticket, Rsvp, AsoebiOrder, GuestPhoto],
     // Compiled migrations; the source files live in src/db/migrations.
     migrations: [fileURLToPath(new URL('./migrations/*.js', import.meta.url))],
     // Schema changes only ever happen through migrations.

@@ -44,7 +44,7 @@ describe('Aso Ebi orders', () => {
       phone: '+234 802 123 4567',
       email: 'ada@example.com',
       address: '1 Marina, Lagos',
-      items: JSON.stringify([{ id: 'w', qty: 2 }, { id: 'f', qty: 1 }]),
+      items: JSON.stringify([{ id: 'w', qty: 2 }, { id: 'g', qty: 1 }]),
       ...fields,
     }
     for (const [k, v] of Object.entries(all)) req.field(k, v)
@@ -54,11 +54,11 @@ describe('Aso Ebi orders', () => {
 
   it('saves an order priced by the server, with its proof file', async () => {
     // A made-up price from the browser is ignored.
-    const res = await order({ items: JSON.stringify([{ id: 'w', qty: 2, price: 1 }, { id: 'f', qty: 1 }]) }).expect(201)
-    assert.equal(res.body.total, 2 * 150_000 + 10_000)
+    const res = await order({ items: JSON.stringify([{ id: 'w', qty: 2, price: 1 }, { id: 'g', qty: 1 }]) }).expect(201)
+    assert.equal(res.body.total, 2 * 150_000 + 35_000)
     assert.deepEqual(res.body.items, [
       { id: 'w', qty: 2, title: 'For Women', price: 150_000 },
-      { id: 'f', qty: 1, title: 'Fila', price: 10_000 },
+      { id: 'g', qty: 1, title: 'Jacob Gele', price: 35_000 },
     ])
 
     const [saved] = (await http.get('/api/admin/asoebi/orders').set('Cookie', cookie).expect(200)).body

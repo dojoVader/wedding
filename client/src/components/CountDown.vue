@@ -1,8 +1,8 @@
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 
-// The ceremony: 25th March 2027 at 1PM, Lagos time (as on the Wedding Schedule page).
-const WEDDING = new Date('2027-03-25T13:00:00+01:00').getTime()
+// The ceremony: 27th March 2027 at 1PM, Lagos time (as on the Wedding Schedule page).
+const WEDDING = new Date('2027-03-27T13:00:00+01:00').getTime()
 
 const now = ref(Date.now())
 const left = computed(() => Math.max(0, Math.floor((WEDDING - now.value) / 1000)))
@@ -39,8 +39,8 @@ onBeforeUnmount(() => clearInterval(timer))
   display: flex;
   justify-content: center;
   padding: 64px 16px;
-  background: var(--olive-dark);
-  font-family: 'Marcellus', var(--serif);
+  background: var(--olive);
+  font-family: var(--menu);
 }
 /* Equal columns, so nothing moves as the digits change */
 .parts { display: grid; grid-template-columns: repeat(4, 1fr); width: min(900px, 100%); }
@@ -57,7 +57,7 @@ onBeforeUnmount(() => clearInterval(timer))
   opacity: 0.5;
 }
 .value { font-size: clamp(34px, 9.5vw, 68px); line-height: 1; color: var(--cream); }
-.label { font-size: clamp(10px, 2.6vw, 12px); letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; color: var(--cream); }
+.label { font-size: clamp(10px, 2.6vw, 18px); letter-spacing: 0.2em; margin-right: -0.2em; text-transform: uppercase; color: var(--cream); }
 .arrived { margin: 0; font-size: clamp(34px, 6vw, 56px); line-height: 1.2; text-align: center; color: var(--cream); }
 
 @media (max-width: 540px) {

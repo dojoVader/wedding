@@ -1,0 +1,12 @@
+# Local ports, reachable from this machine only. Use it with the main file:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+services:
+  db:
+    # For migrations, tests and npm run dev.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+
+  nginx:
+    # Replaces port 80. client/vite.config.js sends API calls to 8090.
+    ports: !override
+      - "127.0.0.1:${WEB_PORT:-8090}:80"

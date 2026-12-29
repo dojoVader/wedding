@@ -191,7 +191,6 @@ button {
   cursor: pointer;
   transition: filter 0.2s;
 }
-button:hover { filter: brightness(1.06); }
 button:focus-visible { outline: 2px solid #8a6a2c; outline-offset: 3px; }
 
 /*

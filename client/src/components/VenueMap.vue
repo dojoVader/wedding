@@ -1,7 +1,7 @@
 <script setup>
 import { VENUE, ADDRESS, mapUrl, directionsUrl } from '../venue'
 
-const DATE = '25th March 2027'
+const DATE = '27th March 2027'
 </script>
 
 <template>
@@ -13,7 +13,7 @@ const DATE = '25th March 2027'
         <h2 id="venue-title" class="display">{{ VENUE }}</h2>
         <p class="address">{{ ADDRESS }}</p>
         <p class="date">{{ DATE }}</p>
-        <a class="directions" :href="directionsUrl" target="_blank" rel="noopener">Get directions</a>
+        <a class="directions button-link" :href="directionsUrl" target="_blank" rel="noopener">Get directions</a>
       </div>
     </div>
   </section>
@@ -24,7 +24,7 @@ const DATE = '25th March 2027'
   display: flex;
   justify-content: center;
   padding: 5% 24px;
-  background: var(--olive-dark);
+  background: #134e4a;
 }
 /* Same card as the RSVP form below it */
 .card {
@@ -68,9 +68,7 @@ h2 { font-size: clamp(34px, 4vw, 46px); margin-bottom: 24px; }
   color: #fffdf7;
   background: var(--olive-dark);
   border-radius: 2px;
-  transition: background 0.2s;
 }
-.directions:hover { background: var(--olive-deep); }
 .directions:focus-visible { outline: 2px solid var(--olive-dark); outline-offset: 3px; }
 
 @media (max-width: 760px) {

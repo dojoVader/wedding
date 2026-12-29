@@ -60,8 +60,7 @@ const router = createRouter({
         {
           path: 'gallery',
           name: 'Admin gallery',
-          component: () => import('./views/admin/AdminPlaceholder.vue'),
-          props: { title: 'Album Gallery', text: 'Photo uploads are coming soon.' },
+          component: () => import('./views/admin/AdminPhotos.vue'),
         },
         {
           path: 'wishlists',

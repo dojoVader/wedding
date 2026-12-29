@@ -39,12 +39,12 @@ services:
       context: .
       dockerfile: nginx/Dockerfile
     ports:
-      - "80:80"
+      - "8090:80"
     depends_on:
       - server
     restart: unless-stopped
 
 volumes:
   db-data:
-  # Aso Ebi proofs of payment. Back this up along with the database.
+  # Aso Ebi proofs of payment and guest photos. Back this up along with the database.
   uploads:

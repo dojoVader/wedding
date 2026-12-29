@@ -275,7 +275,9 @@ dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
   border: 1px solid var(--a-line-strong);
   cursor: pointer;
 }
+.status-pick button:not(:disabled):hover { background: rgba(89, 64, 43, 0.1); }
 .status-pick button.active { background: var(--a-brown); border-color: var(--a-brown); color: var(--cream); }
+.status-pick button.active:not(:disabled):hover { background: var(--a-brown-dark); }
 .status-pick button:disabled { cursor: wait; }
 .actions { display: flex; gap: 10px; justify-content: flex-end; }
 .actions.spread { justify-content: space-between; align-items: center; }

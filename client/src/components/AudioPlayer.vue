@@ -140,9 +140,7 @@ button {
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(89, 64, 43, 0.18);
   cursor: pointer;
-  transition: background 0.2s;
 }
-button:not(:disabled):hover { background: var(--wedding); }
 button:disabled { opacity: 0.5; cursor: default; }
 button:focus-visible { outline: 1px dotted var(--wedding); outline-offset: 3px; }
 

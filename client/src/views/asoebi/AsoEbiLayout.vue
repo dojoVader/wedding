@@ -74,9 +74,9 @@ function loadFonts() {
 <template>
   <div class="asoebi-pages">
     <nav class="tabs" aria-label="Aso Ebi">
-      <RouterLink to="/aso-ebi">General</RouterLink>
-      <RouterLink to="/aso-ebi/men">Groomsmen</RouterLink>
-      <RouterLink to="/aso-ebi/women">Bridesmaid</RouterLink>
+      <RouterLink class="button-link" to="/aso-ebi">General</RouterLink>
+      <RouterLink class="button-link" to="/aso-ebi/men">Groomsmen</RouterLink>
+      <RouterLink class="button-link" to="/aso-ebi/women">Bridesmaid</RouterLink>
     </nav>
 
     <!-- Keyed, so the two password forms (one component) each load their own details -->
@@ -141,9 +141,9 @@ button {
   text-decoration: none;
   cursor: pointer;
 }
-.tabs a:hover,
 .tabs a.router-link-exact-active,
 button { background: var(--a-ink); color: var(--a-card); }
+@media (hover: hover) { .tabs a:not(.router-link-exact-active):hover { background: rgba(0, 0, 0, 0.12); } }
 button:disabled { opacity: 0.6; cursor: default; }
 
 .field { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }

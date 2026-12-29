@@ -12,7 +12,7 @@ ENV NODE_ENV=production
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-# Proofs of payment are stored here, on the uploads volume.
+# Proofs of payment and guest photos are stored here, on the uploads volume.
 RUN mkdir -p /data/uploads && chown node:node /data/uploads
 ENV UPLOADS_DIR=/data/uploads
 USER node

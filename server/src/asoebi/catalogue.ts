@@ -8,7 +8,6 @@ export const ASOEBI_ITEMS = {
   g: { title: 'Jacob Gele', price: 35_000 },
   m10: { title: 'For Men — 10 Yards', price: 400_000 },
   m5: { title: 'For Men — 5 Yards', price: 200_000 },
-  f: { title: 'Fila', price: 10_000 },
   gm: { title: 'Aso ebi + Fila', price: 150_000 },
   bm: { title: 'Aso ebi with Gele (Hace)', price: 100_000 },
 } as const
@@ -21,7 +20,7 @@ export const ASOEBI_ITEM_IDS = Object.keys(ASOEBI_ITEMS) as AsoebiItemId[]
  * password-protected groomsmen (men) and bridesmaid (women) forms.
  */
 export const ASOEBI_FORMS = {
-  guest: ['w', 'g', 'm10', 'm5', 'f'],
+  guest: ['w', 'g', 'm10', 'm5'],
   men: ['gm'],
   women: ['bm'],
 } as const satisfies Record<string, readonly AsoebiItemId[]>

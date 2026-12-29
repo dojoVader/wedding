@@ -299,7 +299,6 @@ input:focus-visible,
   border-radius: 2px;
   cursor: pointer;
 }
-.submit:hover { background: var(--ink); }
 .submit:disabled { opacity: 0.6; cursor: wait; }
 .error { margin: 0; color: #9a3b2e; font-family: var(--menu); font-size: 15px; text-align: center; }
 

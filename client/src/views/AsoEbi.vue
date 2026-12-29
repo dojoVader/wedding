@@ -14,7 +14,6 @@ const props = defineProps({
       { id: 'g', title: 'Jacob Gele', desc: 'Head tie only', price: 35000 },
       { id: 'm10', title: 'For Men — 10 Yards', desc: 'With fila', price: 400000 },
       { id: 'm5', title: 'For Men — 5 Yards', desc: 'With fila', price: 200000 },
-      { id: 'f', title: 'Fila', desc: 'Cap only', price: 10000 },
     ],
   },
   account: {
@@ -153,7 +152,7 @@ function reset() {
               <span>{{ fmt(submitted.total) }}</span>
             </div>
           </div>
-          <button class="btn-outline" type="button" style="margin-top: 14px" @click="reset">
+          <button class="btn-outline button-link button-clear" type="button" style="margin-top: 14px" @click="reset">
             Submit another response
           </button>
         </section>
@@ -207,9 +206,9 @@ function reset() {
                   <div class="item-price">{{ fmt(i.price) }}</div>
                 </div>
                 <div class="stepper">
-                  <button type="button" :aria-label="`Decrease ${i.title}`" @click="bump(i.id, -1)">−</button>
+                  <button type="button" class="button-clear" :aria-label="`Decrease ${i.title}`" @click="bump(i.id, -1)">−</button>
                   <output aria-live="polite">{{ qty[i.id] || 0 }}</output>
-                  <button type="button" :aria-label="`Increase ${i.title}`" @click="bump(i.id, 1)">+</button>
+                  <button type="button" class="button-clear" :aria-label="`Increase ${i.title}`" @click="bump(i.id, 1)">+</button>
                 </div>
               </div>
             </div>
@@ -241,7 +240,7 @@ function reset() {
               </div>
               <div class="acct-row">
                 <span class="acct">{{ account.number }}</span>
-                <button class="btn-outline" type="button" @click="copyAccount">{{ copied ? 'Copied' : 'Copy' }}</button>
+                <button class="btn-outline button-link button-clear" type="button" @click="copyAccount">{{ copied ? 'Copied' : 'Copy' }}</button>
               </div>
             </div>
             <label class="field">
@@ -269,12 +268,12 @@ function reset() {
             <div class="caps">Enquiries</div>
             <div class="sub">For further enquiries about asoebi, contact</div>
             <a class="enq-name" href="https://wa.me/2348060475612" target="_blank" rel="noopener">Mrs Olubunmi Adesanya</a>
-            <a class="btn-outline" href="https://wa.me/2348060475612" target="_blank" rel="noopener">
+            <a class="btn-outline button-link button-clear" href="https://wa.me/2348060475612" target="_blank" rel="noopener">
               WhatsApp · +234 806 047 5612
             </a>
             <div class="sub" style="margin-top: 10px">or</div>
             <a class="enq-name" href="https://wa.me/2348088051909" target="_blank" rel="noopener">Mrs Oluseyi Iziengbeaya</a>
-            <a class="btn-outline" href="https://wa.me/2348088051909" target="_blank" rel="noopener">
+            <a class="btn-outline button-link button-clear" href="https://wa.me/2348088051909" target="_blank" rel="noopener">
               WhatsApp · +234 808 805 1909
             </a>
           </div>
@@ -404,7 +403,6 @@ textarea.input { resize: vertical; }
   color: var(--a-ink);
   cursor: pointer;
 }
-.stepper button:hover { background: var(--a-page); }
 .stepper output { width: 32px; text-align: center; font-size: 16px; }
 
 .total {
@@ -449,7 +447,6 @@ textarea.input { resize: vertical; }
   justify-content: center;
   gap: 8px;
 }
-.asoebi .btn-outline:hover { background: var(--a-ink); color: var(--a-card); }
 .btn-primary {
   height: 56px;
   border: none;
@@ -463,7 +460,6 @@ textarea.input { resize: vertical; }
   border-radius: 2px;
   width: 100%;
 }
-.btn-primary:hover { background: var(--a-ink-dark); }
 .btn-primary:disabled { opacity: 0.6; cursor: wait; }
 
 .drop {

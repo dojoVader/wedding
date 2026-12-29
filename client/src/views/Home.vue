@@ -3,7 +3,12 @@ import { img } from '../assets'
 import CountDown from '../components/CountDown.vue'
 import VenueMap from '../components/VenueMap.vue'
 import AsoebiSection from '../components/AsoebiSection.vue'
+import GoodToKnow from '../components/GoodToKnow.vue'
 import RsvpSection from '../components/RsvpSection.vue'
+import GuestPhotos from '../components/GuestPhotos.vue'
+
+// TODO: placeholders. Put the two real RSVP numbers here before the site goes live.
+const RSVP_PHONES = ['+234 000 000 0000', '+234 000 000 0000']
 </script>
 
 <template>
@@ -17,13 +22,16 @@ import RsvpSection from '../components/RsvpSection.vue'
           </p>
           <p class="request">Cordially request the pleasure of your presence at the wedding ceremony of their children</p>
           <h1 class="names">
-            <span class="script">Adeyinka Adesanya</span>
+            <span class="name">Adeyinka Adesanya</span>
             <span class="and">&amp;</span>
-            <span class="script">Okeowo Aderemi</span>
+            <span class="name">Aderemi Okeowo</span>
           </h1>
           <dl class="attire">
             <div><dt>Colour</dt><dd>Olive Green / Champagne Gold</dd></div>
-
+            <div>
+              <dt>RSVP</dt>
+              <dd v-for="(n, i) in RSVP_PHONES" :key="i"><a :href="`tel:${n.replace(/[^+\d]/g, '')}`">{{ n }}</a></dd>
+            </div>
           </dl>
         </div>
       </div>
@@ -35,23 +43,26 @@ import RsvpSection from '../components/RsvpSection.vue'
       <div class="welcome-inner">
         <div class="letter">
           <h2 class="display">
-            Family<span class="script and-script">and</span><br />Friends
+            Family <span class="">& </span>  Friends
           </h2>
-          <p>Ẹ káàbọ̀! With hearts full of gratitude to God, we joyfully invite you to celebrate our union, as the Adesanya and Okeowo families come together as one.</p>
-          <p>A marriage is not only the joining of two hearts but of two families, and we are truly blessed to have you, our loved ones, share in this journey with us.</p>
-          <p>As we count down to our big day,<br />we’ve created this website to keep you updated on all the details.</p>
-          <p>Thank you for your love, prayers and support.</p>
-          <p>We can’t wait to dance, feast and celebrate with you!</p>
-          <p>with love,</p>
-          <br><br>
-          <p class="script signature">Adeyinka Adesanya &amp; Aderemi Okeowo</p>
+          <p class="greeting">Ẹ káàbọ̀!</p>
+          <p>We just want to say thank you to God first, because we truly wouldn’t be here without Him. With so much joy in our hearts, we’re inviting you to celebrate with us as the Adesanya and Okeowo families become one.</p>
+          <p>This marriage isn’t just about the two of us, it’s about our families coming together too, and we feel so blessed to have the people we love most walking this journey with us.</p>
+          <p>We’ve made this website to keep everything in one place as we count down to the big day, so you can easily find all the details you need.</p>
+          <p>Thank you for your love, your prayers, and for always supporting us.</p>
+          <p>We honestly can’t wait to eat, dance, and celebrate properly with you all!</p>
+          <p>With love,</p>
+
+          <p class=" signature">Adeyinka Adesanya &amp; Aderemi Okeowo</p>
         </div>
       </div>
     </section>
 
     <VenueMap />
     <AsoebiSection />
+    <GoodToKnow />
     <RsvpSection />
+    <GuestPhotos />
   </div>
 </template>
 
@@ -68,9 +79,9 @@ import RsvpSection from '../components/RsvpSection.vue'
 .families,
 .request { margin: 0 auto; color: var(--cream); }
 .families {
-  font-family: var(--display);
-  font-size: clamp(16px, 1.8vw, 22px);
-  letter-spacing: 0.1em;
+  font-family: var(--menu);
+  font-size: clamp(15px, 1.6vw, 20px);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .families strong { display: block; margin-top: 8px; font-size: 1.25em; font-weight: 400; }
@@ -93,18 +104,21 @@ import RsvpSection from '../components/RsvpSection.vue'
     justify-content: center;
   }
 }
-.names .script { color: #ecd9a8; font-size: clamp(40px, 9vw, 75px); line-height: 1.1; }
+.names .name { font-family: var(--menu); color: #ecd9a8; font-size: clamp(30px, 5.6vw, 58px); line-height: 1.15; }
 .names .and {
-  font-family: var(--display);
+  font-family: var(--menu);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   font-size: clamp(16px, 1.8vw, 24px);
-  margin: 10px 0 0;
+  margin: 10px 0;
   color: #d9b055;
 }
-.attire { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; margin: 40px 0 0; font-family: var(--display); }
+.attire { display: grid; gap: 28px; margin: 40px 0 0; font-family: var(--menu); }
+.attire a { color: inherit; text-decoration: none; }
+.attire a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.attire a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .attire dt { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #d9b055; }
-.attire dd { margin: 6px 0 0; font-size: clamp(20px, 2vw, 26px); color: var(--cream); }
+.attire dd { margin: 6px 0 0; font-size: clamp(17px, 1.8vw, 22px); color: var(--cream); }
 
 .welcome { min-height: 120vh; }
 .welcome-inner {
@@ -122,14 +136,17 @@ import RsvpSection from '../components/RsvpSection.vue'
 }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 
-.letter h2 { font-size: 44px; margin-bottom: 30px; }
+.letter h2 { font-family: var(--menu); font-size: 40px; line-height: 1.1; margin-bottom: 30px; }
 .and-script { text-transform: none; font-size: 30px; margin-left: 4px; }
-.letter p:not(.script) { margin: 0 0 16px; max-width: 100%; font-size: 21px; font-family: var(--menu); line-height: 1.15; }
-.signature { font-size: 26px !important; margin-top: 8px !important; }
+.letter p:not(.script) { margin: 0 0 16px; max-width: 100%; font-size: 20px; font-family: var(--menu); line-height: 1.65; }
+/* TT2020 has no Ẹ or ọ, so the greeting is all in the serif font */
+.letter .greeting:not(.script) { font-family: var(--serif); font-size: 28px; line-height: 1.3; }
+.signature { font-size: 22px !important; margin-top: 8px !important; text-wrap: balance; }
 
 @media (max-width: 760px) {
   .welcome { min-height: auto; }
   .welcome-inner { grid-template-columns: 1fr; gap: 40px; justify-items: center; }
   .photo { width: min(330px, 100%); }
+  .letter p:not(.script) { font-size: 17px; }
 }
 </style>

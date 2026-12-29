@@ -72,7 +72,7 @@ onBeforeUnmount(() => {
 nav { display: flex; gap: 24px; }
 nav a {
   font-family: var(--menu);
-  font-size: 15px;
+  font-size: 18px;
   color: #8a8770;
   text-decoration: none;
   transition: color 0.2s;
