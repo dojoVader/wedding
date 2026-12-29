@@ -74,6 +74,8 @@ nav a {
   font-family: var(--menu);
   font-size: 18px;
   color: #8a8770;
+  /* A light bold: TT2020 has one weight, and the browser's own bold is too heavy */
+  -webkit-text-stroke: 0.4px currentColor;
   text-decoration: none;
   transition: color 0.2s;
 }

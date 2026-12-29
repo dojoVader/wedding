@@ -299,6 +299,25 @@ describe('Families, tickets and RSVPs', () => {
     await guest(o.id, '+2348000000001').expect(201)
   })
 
+  it('renames a family, keeping its ticket codes and RSVPs', async () => {
+    const family = (await createFamily({ name: 'Adesanya', ticketCount: 2 })).body
+    const { code } = (await guest(family.id, '+2348000000001').expect(201)).body
+    const rename = (id: number, body: object) => http.patch(`/api/admin/families/${id}`).set('Cookie', cookie).send(body)
+
+    await http.patch(`/api/admin/families/${family.id}`).send({ name: 'Okeowo' }).expect(401)
+    const { body } = await rename(family.id, { name: '  Okeowo ' }).expect(200)
+    assert.deepEqual(body, { id: family.id, name: 'Okeowo', prefix: 'ADE', ticketCount: 2, claimed: 1 })
+    assert.deepEqual((await http.get('/api/families')).body.map((f: { name: string }) => f.name), ['Okeowo'])
+    const tickets = (await http.get(`/api/admin/families/${family.id}/tickets`).set('Cookie', cookie)).body.items
+    assert.deepEqual(tickets.map((t: { code: string }) => t.code), family.tickets.map((t: { code: string }) => t.code))
+    assert.equal(tickets[0].code, code)
+
+    assert.equal((await rename(family.id, { name: '   ' }).expect(400)).body.message, 'Please enter the family name.')
+    await rename(family.id, {}).expect(400)
+    await rename(family.id, { name: 'x'.repeat(101) }).expect(400)
+    await rename(999, { name: 'Nobody' }).expect(404)
+  })
+
   it('deletes single tickets: count goes down, claimed ones take their RSVP along', async () => {
     const family = (await createFamily({ name: 'Adesanya', ticketCount: 3 })).body
     const [t1, t2, t3] = family.tickets

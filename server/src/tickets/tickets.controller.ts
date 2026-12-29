@@ -1,9 +1,10 @@
-import { Body, Controller, Delete, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Post, Query, UseGuards } from '@nestjs/common'
+import { Body, Controller, Delete, Get, HttpCode, NotFoundException, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common'
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler'
 import { AdminGuard } from '../admin/admin.guard.js'
 import { CreateFamilyDto } from './dto/request/create-family.dto.js'
 import { CreateRsvpDto } from './dto/request/create-rsvp.dto.js'
 import { ListTicketsQuery } from './dto/request/list-tickets.query.js'
+import { RenameFamilyDto } from './dto/request/rename-family.dto.js'
 import { RsvpService } from './rsvp.service.js'
 import { TicketsService } from './tickets.service.js'
 
@@ -61,6 +62,12 @@ export class AdminTicketsController {
   async familyTickets(@Param('id', ParseIntPipe) id: number, @Query() query: ListTicketsQuery) {
     if (!(await this.tickets.familySummary(id))) throw new NotFoundException('Family not found.')
     return this.tickets.listTickets(id, query)
+  }
+
+  /** Changes a family's name; see TicketsService.renameFamily. */
+  @Patch('families/:id')
+  renameFamily(@Param('id', ParseIntPipe) id: number, @Body() dto: RenameFamilyDto) {
+    return this.tickets.renameFamily(id, dto.name)
   }
 
   /** Deletes a family with all its tickets and RSVPs. */

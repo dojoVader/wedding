@@ -76,7 +76,7 @@ function loadFonts() {
     <nav class="tabs" aria-label="Aso Ebi">
       <RouterLink class="button-link" to="/aso-ebi">General</RouterLink>
       <RouterLink class="button-link" to="/aso-ebi/men">Groomsmen</RouterLink>
-      <RouterLink class="button-link" to="/aso-ebi/women">Bridesmaid</RouterLink>
+      <RouterLink class="button-link" to="/aso-ebi/women">Bridesmaids</RouterLink>
     </nav>
 
     <!-- Keyed, so the two password forms (one component) each load their own details -->

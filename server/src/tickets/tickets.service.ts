@@ -164,7 +164,6 @@ export class TicketsService {
     })
   }
 
-  /** Deletes a family with all its tickets and every RSVP made for it. */
   /** The RSVP of the guest who claimed a ticket. */
   async ticketGuest(id: number): Promise<RsvpResponse> {
     const ticket = await this.dataSource.getRepository(Ticket).findOneBy({ id })
@@ -176,6 +175,17 @@ export class TicketsService {
     return RsvpResponse.from(rsvp)
   }
 
+  /**
+   * Changes a family's name. The prefix and ticket codes stay as they are, because
+   * guests may already have been given theirs.
+   */
+  async renameFamily(id: number, name: string): Promise<FamilySummaryResponse> {
+    const { affected } = await this.families.update({ id }, { name })
+    if (!affected) throw new NotFoundException('Family not found.')
+    return (await this.familySummary(id))!
+  }
+
+  /** Deletes a family with all its tickets and every RSVP made for it. */
   async deleteFamily(id: number): Promise<void> {
     // tickets and rsvps reference families with ON DELETE CASCADE.
     const { affected } = await this.families.delete({ id })

@@ -21,7 +21,7 @@ const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIC
         <div class="invite reveal">
           <p class="families">
             The Families of
-            <strong>Mr Adewale Adesanya &amp; Mrs Olubunmi Adesanya</strong>
+            <strong>Late Mr Adewale Adesanya &amp; Mrs Olubunmi Adesanya</strong>
             <span class="and">and</span>
             <strong>Late Major Aderemi Okeowo &amp; Mrs Oluseyi Iziengbeaya</strong>
           </p>

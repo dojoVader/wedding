@@ -11,7 +11,10 @@ import { VENUE, ADDRESS, directionsUrl } from '../venue'
 
     <div class="block">
       <h2 class="subhead">Children</h2>
-      <p>This event is adults-only. <br />We appreciate your understanding.</p>
+      <p>
+        Whilst we love your little ones, we have chosen to make our wedding an adults-only
+        celebration. Thank you for your kind understanding.
+      </p>
     </div>
 
     <div class="block">

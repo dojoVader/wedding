@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed, watch, inject, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, inject, nextTick, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { adminApi, SignedOut } from '../../admin/api'
 import GuestDialog from './GuestDialog.vue'
@@ -99,6 +99,34 @@ async function run(request, after = load) {
   }
 }
 
+// Editing the family's name in place of the heading.
+const editing = ref(false)
+const newName = ref('')
+const renameError = ref('')
+const nameInput = ref(null)
+
+async function startRename() {
+  newName.value = family.value.name
+  renameError.value = ''
+  confirming.value = null
+  editing.value = true
+  await nextTick()
+  nameInput.value?.select()
+}
+async function rename() {
+  working.value = true
+  renameError.value = ''
+  try {
+    family.value = await adminApi(`families/${id.value}`, { method: 'PATCH', body: { name: newName.value } })
+    editing.value = false
+  } catch (err) {
+    if (err instanceof SignedOut) return signedOut()
+    renameError.value = err.message
+  } finally {
+    working.value = false
+  }
+}
+
 // The ticket whose guest is shown in the popup.
 const viewing = ref(null)
 
@@ -120,7 +148,19 @@ const deleteFamily = () =>
       <template v-else-if="family">
         <header class="top">
           <div>
-            <h1>{{ family.name }}</h1>
+            <form v-if="editing" class="rename" @submit.prevent="rename" @input="renameError = ''">
+              <label>
+                <span class="label">Family name</span>
+                <input ref="nameInput" v-model="newName" required maxlength="100" autocomplete="off" @keydown.esc="editing = false" />
+              </label>
+              <button type="submit" class="btn" :disabled="working">{{ working ? 'Saving…' : 'Save' }}</button>
+              <button type="button" class="btn outline" :disabled="working" @click="editing = false">Cancel</button>
+              <p v-if="renameError" class="error" role="alert">{{ renameError }}</p>
+            </form>
+            <div v-else class="title">
+              <h1>{{ family.name }}</h1>
+              <button type="button" class="link" @click="startRename">Edit name</button>
+            </div>
             <p class="meta">
               Prefix <span class="mono">{{ family.prefix }}</span> · {{ family.claimed }} of {{ family.ticketCount }} tickets claimed
             </p>
@@ -138,7 +178,7 @@ const deleteFamily = () =>
               <button type="button" class="btn outline" :disabled="working" @click="confirming = null">Cancel</button>
             </span>
           </div>
-          <button v-else type="button" class="btn outline danger" @click="confirming = 'family'">Delete family</button>
+          <button v-else-if="!editing" type="button" class="btn outline danger" @click="confirming = 'family'">Delete family</button>
         </header>
 
         <div class="toolbar">
@@ -239,6 +279,12 @@ const deleteFamily = () =>
 .page-body { max-width: 1000px; display: flex; flex-direction: column; gap: 24px; }
 .back { align-self: flex-start; }
 .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.top > :first-child { min-width: 0; }
+.title { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; }
+.title h1 { overflow-wrap: anywhere; }
+.rename { width: 540px; max-width: 100%; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.rename label { flex: 1 1 220px; }
+.rename .error { flex-basis: 100%; }
 .meta { margin-top: 8px; color: var(--a-muted); }
 .toolbar {
   display: flex;

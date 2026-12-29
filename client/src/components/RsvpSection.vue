@@ -115,7 +115,8 @@ async function submit() {
              One RSVP per person, please. Once you select “Joyfully accepts,” you can let us know which side of the family/couple you’re attending for.
         </p>
         <p v-if="!done && !closed" class="lead notice">
-          Please note that this is an invite-only event. RSVPing is important so we can generate your unique entry code for seamless access.
+          To ensure a seamless and enjoyable celebration for everyone, admission is strictly by invitation and confirmed
+          RSVP. Kindly have your individual entry code available upon arrival.
         </p>
       </div>
 

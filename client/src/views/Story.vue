@@ -35,10 +35,10 @@
 .title .script { font-size: 64px; line-height: 0.6; margin-left: 0px; }
 .title .display { font-size: clamp(40px, 6vw, 80px); }
 .story { max-width: 680px; text-align: center; text-wrap: pretty; }
-.story p { margin: 0 0 26px; font-family: var(--menu); font-size: 19px; line-height: 1.7; }
+.story p { margin: 0 0 6px; font-family: var(--menu); font-size: 19px; line-height: 1.7; }
 .story p:last-child { margin-bottom: 0; }
 /* Bible verses, set apart from the story */
-.verse { margin: 44px 0; }
+.verse { margin: 10px 0; }
 .verse blockquote { margin: 0; font-style: italic; font-size: clamp(26px, 4vw, 32px); line-height: 1.3; color: #ecd9a8; text-wrap: balance; }
 .verse figcaption { margin-top: 14px; font-family: var(--menu); font-size: 14px; letter-spacing: 0.08em; color: #d9b055; }
 @media (max-width: 700px) {

@@ -2,7 +2,7 @@
 const CATEGORIES = [
   { label: 'General', to: '/aso-ebi' },
   { label: 'Groomsmen', to: '/aso-ebi/men' },
-  { label: 'Bridesmaid', to: '/aso-ebi/women' },
+  { label: 'Bridesmaids', to: '/aso-ebi/women' },
 ]
 </script>
 
