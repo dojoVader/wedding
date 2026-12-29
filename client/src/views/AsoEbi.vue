@@ -128,7 +128,8 @@ function reset() {
 </script>
 
 <template>
-  <div class="asoebi">
+  <!-- The groomsmen and bridesmaid forms use the typewriter font; everyone's form doesn't -->
+  <div class="asoebi" :class="{ typed: form !== 'guest' }">
     <div class="wrap">
       <main class="card">
         <header class="head">
@@ -527,4 +528,21 @@ textarea.input { resize: vertical; }
   .acct { font-size: 26px; }
   .thanks-title { font-size: 42px; }
 }
+
+/* Groomsmen and bridesmaid forms: TT2020, which is wider, so most sizes come down a little */
+.typed { font-family: var(--menu); line-height: 1.4; }
+.typed :is(h1, .caps, .item-title, .total-amt, .acct, .btn-outline, .btn-primary, .enq-name, .closed p, .thanks p) {
+  font-family: var(--menu);
+  font-style: normal;
+  font-weight: 400;
+}
+.typed h1 { font-size: 19px; line-height: 1.35; text-wrap: balance; }
+.typed .caps { font-size: 14px; letter-spacing: 0.12em; }
+.typed .item-title { font-size: 18px; }
+.typed .total-amt { font-size: 27px; }
+.typed .acct { font-size: clamp(24px, 5vw, 27px); letter-spacing: 0.04em; }
+.typed .btn-outline { font-size: 13px; letter-spacing: 0.08em; }
+.typed .btn-primary { letter-spacing: 0.2em; }
+.typed .enq-name { font-size: 19px; letter-spacing: 0; }
+.typed :is(.closed p, .thanks p) { font-size: 16px; line-height: 1.6; }
 </style>

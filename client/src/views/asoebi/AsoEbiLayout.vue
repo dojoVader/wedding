@@ -58,7 +58,7 @@ async function unlock() {
   }
 }
 
-// Fonts used by the Aso Ebi pages only.
+// Fonts used by everyone's Aso Ebi form.
 function loadFonts() {
   const id = 'asoebi-fonts'
   if (document.getElementById(id)) return
@@ -117,7 +117,7 @@ function loadFonts() {
   --a-line: #d9d5c3;
   --a-err: #9a3b2e;
   min-height: 100vh;
-  font-family: 'Lora', Georgia, serif;
+  font-family: var(--menu);
   color: var(--a-ink);
 }
 
@@ -134,9 +134,9 @@ button {
   border-radius: 2px;
   background: transparent;
   color: var(--a-ink);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 16px;
-  letter-spacing: 0.2em;
+  font-family: var(--menu);
+  font-size: 14px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
