@@ -134,7 +134,7 @@ describe('SMS', () => {
     assert.deepEqual(calls.map((x) => x.body.recipients).sort(), ['2348021234567', '2348031234567'])
     const { path, body } = calls[0]
     assert.equal(path, 'sms')
-    assert.equal(body.message, `New RSVP: Ola Ade (+2348099999999), Adesanya family, accepts. Code: ${code}`)
+    assert.equal(body.message, `New RSVP: Ola Ade (+2348099999999), Adesanya family, accepts. Pass: ${code}`)
     assert.deepEqual([body.token, body.senderID, body.gateway], ['tok-123', 'AAWedding', '2'])
     const items = await log()
     assert.equal(items.length, 2)
@@ -165,6 +165,7 @@ describe('SMS', () => {
     assert.equal(calls[0].body.recipients, '2348099999999')
     const { message } = calls[0].body
     assert.ok(message.includes(code) && !message.includes('evil'))
+    assert.doesNotMatch(message, /code|confirm/i) // KudiSMS blocks one of these
     assert.ok(message.length <= 160, `${message.length} characters`)
 
     assert.equal((await rsvp({ phone: '+447543147582' })).status, 201)
@@ -218,6 +219,7 @@ describe('SMS', () => {
     assert.match((await test().expect(409)).body.message, /phone number/)
     await save(settings).expect(200)
     assert.equal((await test().expect(200)).body[0].status, 'sent')
+    assert.match(calls.at(-1)!.body.message, /entry pass: TEST-01-ABCD/)
     await app.get(DataSource).query(`INSERT INTO sms_messages (destination, message) SELECT '234', 'm' || n FROM generate_series(1, 60) n`)
     const { body } = await get('messages?page=2').expect(200)
     assert.deepEqual([body.items.length, body.total, body.pages], [11, 61, 2])

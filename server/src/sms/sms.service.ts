@@ -24,6 +24,11 @@ export interface RsvpNews {
 // Accents make a text cost more (70 characters per page instead of 160), so drop them.
 const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim()
 
+// KudiSMS refused this text when it said "confirmed" and "entry code" (error 104, blocked
+// word). It doesn't say which word it was, so "code" is avoided in every text.
+const guestText = (pass: string) =>
+  `Your RSVP for Adeyinka & Aderemi's wedding on 27 March 2027 is received. Your entry pass: ${pass}. Please bring it with you.`
+
 function sameSecret(a: string, b: string) {
   const [x, y] = [Buffer.from(a), Buffer.from(b)]
   return x.length === y.length && timingSafeEqual(x, y)
@@ -110,13 +115,13 @@ export class SmsService implements OnModuleDestroy {
     return { items, total, page, pages: Math.max(1, Math.ceil(total / PAGE_SIZE)) }
   }
 
-  /** Texts the saved numbers, to check that everything works. */
+  /** Texts the saved numbers what guests get, with a made-up pass, so its wording is tested too. */
   async sendTest() {
     const s = await this.account()
     if (!s.notifyNumbers.length) throw new ConflictException('Please save a phone number to text first.')
     const results: { destination: string; status: string; error: string | null }[] = []
     for (const to of s.notifyNumbers) {
-      const { destination, status, error } = await this.send(s, to, 'Test message from your wedding website.')
+      const { destination, status, error } = await this.send(s, to, guestText('TEST-01-ABCD'))
       results.push({ destination, status, error })
     }
     return results
@@ -143,13 +148,12 @@ export class SmsService implements OnModuleDestroy {
     const account = s as Account
     // Shortened so it normally fits in one text.
     const who = `${plain(name).slice(0, 40).trim()} (${phone})`
-    const answer = attending ? `accepts. Code: ${code}` : 'declines.'
+    const answer = attending ? `accepts. Pass: ${code}` : 'declines.'
     const notice = `New RSVP: ${who}, ${plain(family).slice(0, 40).trim()} family, ${answer}`
     const jobs = s.notifyNumbers.map((to) => this.send(account, to, notice))
     // No guest-typed text in this one: anyone can enter any phone number in the form.
     if (s.textGuests && code) {
-      const confirmation = `Your RSVP for Adeyinka & Aderemi's wedding on 27 March 2027 is confirmed. Your entry code: ${code}. Please bring it with you.`
-      jobs.push(this.send(account, toSmsNumber(phone), confirmation))
+      jobs.push(this.send(account, toSmsNumber(phone), guestText(code)))
     }
     await Promise.all(jobs)
   }

@@ -208,7 +208,7 @@ onMounted(async () => {
           {{ testing ? 'Sending…' : 'Send a test' }}
         </button>
       </div>
-      <p v-if="hasToken" class="hint">The test goes to the saved numbers and uses credit.</p>
+      <p v-if="hasToken" class="hint">The test sends the guests’ text, with a made-up pass, to the saved numbers. It uses credit.</p>
     </form>
 
     <section v-if="tab === 'settings' && hasToken" class="settings reports">
