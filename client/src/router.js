@@ -62,6 +62,7 @@ const router = createRouter({
           name: 'Admin gallery',
           component: () => import('./views/admin/AdminPhotos.vue'),
         },
+        { path: 'sms', name: 'Admin SMS', component: () => import('./views/admin/AdminSms.vue') },
         {
           path: 'wishlists',
           name: 'Admin wishlists',

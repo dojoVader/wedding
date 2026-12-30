@@ -4,6 +4,7 @@ import { DataSource, QueryFailedError, Repository } from 'typeorm'
 import { CreateRsvpDto } from './dto/request/create-rsvp.dto.js'
 import { Family } from './entities/family.entity.js'
 import { Rsvp } from './entities/rsvp.entity.js'
+import { SmsService } from '../sms/sms.service.js'
 import { RsvpResponse, RsvpResultResponse } from './dto/response/rsvp.response.js'
 
 export const CLOSED = 'RSVPs are now closed: all places have been taken. Thank you so much for your interest.'
@@ -14,6 +15,7 @@ export class RsvpService {
   constructor(
     private readonly dataSource: DataSource,
     @InjectRepository(Rsvp) private readonly rsvps: Repository<Rsvp>,
+    private readonly sms: SmsService,
   ) {}
 
   /**
@@ -21,6 +23,13 @@ export class RsvpService {
    * its code is returned so they can keep it.
    */
   async submit(dto: CreateRsvpDto): Promise<RsvpResultResponse> {
+    const { code, family } = await this.save(dto)
+    // Only once it is safely stored.
+    this.sms.rsvpReceived({ name: dto.name, phone: dto.phone, attending: dto.attending, family, code })
+    return { code }
+  }
+
+  private async save(dto: CreateRsvpDto): Promise<{ code: string | null; family: string }> {
     try {
       return await this.dataSource.transaction(async (m) => {
         // Once every ticket is claimed, RSVPs close completely, declines included.
@@ -55,7 +64,7 @@ export class RsvpService {
           attending: dto.attending,
           ticketId: ticket?.id ?? null,
         })
-        return { code: ticket?.code ?? null }
+        return { code: ticket?.code ?? null, family: family.name }
       })
     } catch (err) {
       // Same phone number sent twice at once: the unique index catches the second.

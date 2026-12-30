@@ -17,6 +17,7 @@ const NAV = [
   { to: '/admin/asoebi/men', label: 'Groomsmen Aso Ebi', match: (p) => p === '/admin/asoebi/men' },
   { to: '/admin/asoebi/women', label: 'Bridesmaid Aso Ebi', match: (p) => p === '/admin/asoebi/women' },
   { to: '/admin/gallery', label: 'Album Gallery', match: (p) => p.startsWith('/admin/gallery') },
+  { to: '/admin/sms', label: 'SMS', match: (p) => p.startsWith('/admin/sms') },
   { to: '/admin/wishlists', label: 'Wishlists', match: (p) => p.startsWith('/admin/wishlists') },
 ]
 const current = computed(() => NAV.find((n) => n.match(route.path)))

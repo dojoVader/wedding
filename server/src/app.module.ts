@@ -21,6 +21,10 @@ import { AdminAsoebiController, AsoebiController } from './asoebi/asoebi.control
 import { GuestPhoto } from './photos/entities/guest-photo.entity.js'
 import { PhotosService } from './photos/photos.service.js'
 import { AdminPhotosController, PhotosController } from './photos/photos.controller.js'
+import { SmsMessage } from './sms/entities/sms-message.entity.js'
+import { SmsSettings } from './sms/entities/sms-settings.entity.js'
+import { SmsService } from './sms/sms.service.js'
+import { AdminSmsController } from './sms/sms.controller.js'
 
 @Module({
   imports: [
@@ -35,7 +39,7 @@ import { AdminPhotosController, PhotosController } from './photos/photos.control
         migrationsRun: true,
       }),
     }),
-    TypeOrmModule.forFeature([Session, Family, Ticket, Rsvp, AsoebiOrder, GuestPhoto]),
+    TypeOrmModule.forFeature([Session, Family, Ticket, Rsvp, AsoebiOrder, GuestPhoto, SmsSettings, SmsMessage]),
     // Applied where ThrottlerGuard is used: 5 per minute per IP by default
     // (admin login); the RSVP form overrides it with @Throttle.
     ThrottlerModule.forRoot({
@@ -52,7 +56,8 @@ import { AdminPhotosController, PhotosController } from './photos/photos.control
     AdminAsoebiController,
     PhotosController,
     AdminPhotosController,
+    AdminSmsController,
   ],
-  providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService, PhotosService],
+  providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService, PhotosService, SmsService],
 })
 export class AppModule {}
