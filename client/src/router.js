@@ -74,12 +74,14 @@ const router = createRouter({
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   scrollBehavior(to, from, savedPosition) {
+    stopGlide()
     if (savedPosition) return savedPosition
     if (!to.meta.scrollTo) return { top: 0 }
-    return waitFor(to.meta.scrollTo).then((el) =>
-      // scroll-margin-top keeps the target clear of the sticky menu bar
-      el ? { el, top: parseFloat(getComputedStyle(el).scrollMarginTop) || 0, behavior: 'smooth' } : { top: 0 },
-    )
+    return waitFor(to.meta.scrollTo).then((el) => {
+      if (!el) return { top: 0 }
+      glideTo(el)
+      return false // glideTo does the scrolling
+    })
   },
 })
 
@@ -118,5 +120,38 @@ function waitFor(selector, timeout = 1500) {
 // so scroll again ourselves.
 export function rescroll(route) {
   const el = route.meta.scrollTo && document.querySelector(route.meta.scrollTo)
-  if (el) el.scrollIntoView({ behavior: 'smooth' })
+  if (el) glideTo(el)
+}
+
+// Scrolls gently to an element. The browser's own smooth scrolling covers a page this
+// long so fast that it looks like a jump. Stops if the visitor scrolls themselves.
+const GLIDE_MS = 2200
+const TAKEOVER = ['wheel', 'touchstart', 'mousedown', 'keydown']
+let stopGlide = () => {}
+function glideTo(el) {
+  stopGlide()
+  let frame
+  const stop = () => {
+    cancelAnimationFrame(frame)
+    TAKEOVER.forEach((type) => window.removeEventListener(type, stop))
+  }
+  stopGlide = stop
+  TAKEOVER.forEach((type) => window.addEventListener(type, stop, { passive: true }))
+
+  const from = window.scrollY
+  // scroll-margin-top keeps the target clear of the sticky menu bar
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  let start
+  const step = (now) => {
+    if (!el.isConnected) return stop() // they went to another page
+    start ??= now
+    const t = Math.min(1, (now - start) / GLIDE_MS)
+    const eased = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2
+    // Measured every time, as images loading on the way can move it.
+    const target = el.getBoundingClientRect().top + window.scrollY - margin
+    window.scrollTo({ top: from + (target - from) * eased, behavior: 'instant' })
+    if (t < 1) frame = requestAnimationFrame(step)
+    else stop()
+  }
+  frame = requestAnimationFrame(step)
 }

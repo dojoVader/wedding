@@ -230,7 +230,7 @@ async function submit() {
   text-transform: uppercase;
   color: var(--olive-dark);
 }
-.eyebrow { font-size: 13px; letter-spacing: 0.3em; margin: 0 0 24px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.3em; margin: 0 0 24px; font-weight: 700; }
 .label { display: block; font-size: 12px; letter-spacing: 0.12em; margin-bottom: 8px; padding: 0; }
 .label em { font-style: italic; text-transform: none; letter-spacing: 0.02em; }
 h2 { font-family: var(--menu); font-size: clamp(22px, 6vw, 32px); line-height: 1.15; margin-bottom: 28px; }

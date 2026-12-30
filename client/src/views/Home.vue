@@ -1,4 +1,6 @@
 <script setup>
+import { useRoute } from 'vue-router'
+import { rescroll } from '../router'
 import { img } from '../assets'
 import CountDown from '../components/CountDown.vue'
 import VenueMap from '../components/VenueMap.vue'
@@ -7,11 +9,12 @@ import GoodToKnow from '../components/GoodToKnow.vue'
 import RsvpSection from '../components/RsvpSection.vue'
 import GuestPhotos from '../components/GuestPhotos.vue'
 
-// Who guests message to RSVP. Keep the country code: WhatsApp needs it.
-const RSVP_PHONES = ['+234 806 120 8110 - Adebola Adesanya', '+234 805 909 4103 - Adetayo Okeowo']
-const RSVP_MESSAGE = 'Hello, I would like to RSVP for Adeyinka & Aderemi’s wedding on 27th March 2027.'
-// Opens a WhatsApp chat with the message already typed, for the guest to edit and send.
-const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIComponent(RSVP_MESSAGE)}`
+// The RSVP page is this one scrolled down to its form, so if it is already open (the
+// guest scrolled back up), the link alone wouldn't move.
+const route = useRoute()
+function toRsvp() {
+  if (route.path === '/rsvp') rescroll(route)
+}
 </script>
 
 <template>
@@ -31,13 +34,8 @@ const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIC
             <span class="and">&amp;</span>
             <span class="name">Aderemi Okeowo</span>
           </h1>
-          <dl class="attire">
-            <div><dt>Colour</dt><dd>Olive Green / Champagne Gold</dd></div>
-            <div>
-              <dt>RSVP</dt>
-              <dd v-for="(n, i) in RSVP_PHONES" :key="i"><a :href="whatsapp(n)" target="_blank" rel="noopener" :aria-label="`Message ${n} on WhatsApp`">{{ n }}</a></dd>
-            </div>
-          </dl>
+          <RouterLink to="/rsvp" class="rsvp-button button-link button-clear" @click="toRsvp">RSVP to our wedding</RouterLink>
+          <p class="scroll-hint">Scroll on to begin</p>
         </div>
       </div>
     </section>
@@ -119,12 +117,30 @@ const whatsapp = (n) => `https://wa.me/${n.replace(/\D/g, '')}?text=${encodeURIC
   margin: 10px 0;
   color: #d9b055;
 }
-.attire { display: grid; gap: 28px; margin: 40px 0 0; font-family: var(--menu); }
-.attire a { color: inherit; text-decoration: none; }
-.attire a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.attire a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
-.attire dt { font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #d9b055; }
-.attire dd { margin: 6px 0 0; font-size: clamp(17px, 1.8vw, 22px); color: var(--cream); }
+.rsvp-button {
+  display: inline-block;
+  margin-top: 44px;
+  padding: 18px 40px;
+  border: 1px solid #d9b055;
+  border-radius: 2px;
+  font-family: var(--menu);
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+}
+.rsvp-button:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.scroll-hint {
+  margin: 24px 0 0;
+  font-family: var(--menu);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d9c48a;
+}
+@media (max-width: 480px) { .rsvp-button { padding: 17px 22px; letter-spacing: 0.1em; } }
 
 .welcome { min-height: 120vh; }
 .welcome-inner {
