@@ -80,10 +80,9 @@ watch(searchQuery, (v) => {
 })
 onBeforeUnmount(() => clearTimeout(searchTimer))
 
-// Unclaiming and deleting ask for a second click on the page itself first.
-const confirming = ref(null) // { id, action: 'unclaim' | 'delete' } for a ticket, or 'family'
+// Unclaiming a ticket and deleting the family ask for a second click on the page itself first.
+const confirming = ref(null) // the id of the ticket to unclaim, or 'family'
 const working = ref(false)
-const isConfirming = (t, action) => confirming.value?.id === t.id && confirming.value.action === action
 
 async function run(request, after = load) {
   working.value = true
@@ -131,7 +130,6 @@ async function rename() {
 const viewing = ref(null)
 
 const unclaim = (t) => run(() => adminApi(`tickets/${t.id}/unclaim`, { method: 'POST' }))
-const deleteTicket = (t) => run(() => adminApi(`tickets/${t.id}`, { method: 'DELETE' }))
 const deleteFamily = () =>
   run(
     () => adminApi(`families/${id.value}`, { method: 'DELETE' }),
@@ -227,32 +225,18 @@ const deleteFamily = () =>
                   <template v-else>—</template>
                 </td>
                 <td class="right">
-                  <span v-if="isConfirming(t, 'unclaim')" class="confirm">
+                  <span v-if="confirming === t.id" class="confirm">
                     Remove {{ t.guestName }}’s RSVP and give this ticket a new code?
                     <button type="button" class="link danger" :disabled="working" @click="unclaim(t)">
                       {{ working ? 'Unclaiming…' : 'Yes, unclaim' }}
                     </button>
                     <button type="button" class="link" :disabled="working" @click="confirming = null">Cancel</button>
                   </span>
-                  <span v-else-if="isConfirming(t, 'delete')" class="confirm">
-                    <template v-if="t.claimed">Delete ticket #{{ t.number }} and {{ t.guestName }}’s RSVP?</template>
-                    <template v-else>Delete ticket #{{ t.number }}? The family will have {{ family.ticketCount - 1 }} tickets.</template>
-                    <button type="button" class="link danger" :disabled="working" @click="deleteTicket(t)">
-                      {{ working ? 'Deleting…' : 'Yes, delete' }}
-                    </button>
-                    <button type="button" class="link" :disabled="working" @click="confirming = null">Cancel</button>
-                  </span>
                   <span v-else class="row-actions">
                     <button v-if="t.claimed" type="button" class="link" @click="viewing = t">View guest</button>
-                    <button v-if="t.claimed" type="button" class="link" @click="confirming = { id: t.id, action: 'unclaim' }">
+                    <button v-if="t.claimed" type="button" class="link" @click="confirming = t.id">
                       Unclaim
                     </button>
-                    <button
-                      v-if="family.ticketCount > 1"
-                      type="button"
-                      class="link danger"
-                      @click="confirming = { id: t.id, action: 'delete' }"
-                    >Delete</button>
                   </span>
                 </td>
               </tr>

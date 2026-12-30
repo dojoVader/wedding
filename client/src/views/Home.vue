@@ -26,7 +26,7 @@ function toRsvp() {
             The Families of
             <strong>Late Mr Adewale Adesanya &amp; Mrs Olubunmi Adesanya</strong>
             <span class="and">and</span>
-            <strong>Late Major Aderemi Okeowo &amp; Mrs Oluseyi Iziengbeaya</strong>
+            <strong><span class="together">Late Major Aderemi Okeowo/</span><span class="together">Dr Robert and Mrs Oluseyi Iziengbeaya</span></strong>
           </p>
           <p class="request">Cordially request the pleasure of your presence at the wedding ceremony of their children</p>
           <h1 class="names">
@@ -88,6 +88,8 @@ function toRsvp() {
   text-transform: uppercase;
 }
 .families strong { display: block; margin-top: 8px; font-size: 1.15em; font-weight: 400; }
+/* On phones, starts a new line after the slash rather than in the middle of a name */
+.families .together { display: inline-block; }
 .families .and { display: block; margin-top: 8px; font-size: 0.85em; color: #d9b055; }
 .request { max-width: 30em; margin-top: 24px; font-family: var(--menu); font-size: clamp(16px, 1.5vw, 20px); }
 .names {

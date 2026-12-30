@@ -3,6 +3,7 @@ import Home from './views/Home.vue'
 import Schedule from './views/Schedule.vue'
 import Details from './views/Details.vue'
 import Story from './views/Story.vue'
+import Privacy from './views/Privacy.vue'
 
 export const routes = [
 
@@ -24,7 +25,7 @@ export const routes = [
   },
   // The homepage, scrolled down to its RSVP form
   { path: '/rsvp', name: 'RSVP', component: Home, meta: { page: 'home', scrollTo: '#rsvp' } },
-
+  { path: '/privacy', name: 'Privacy Policy', component: Privacy },
 ]
 
 // Addresses used to look like /#/details. Links shared back then still work: they go to
