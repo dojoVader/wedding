@@ -1,4 +1,4 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 import Home from './views/Home.vue'
 import Schedule from './views/Schedule.vue'
 import Details from './views/Details.vue'
@@ -27,8 +27,15 @@ export const routes = [
 
 ]
 
+// Addresses used to look like /#/details. Links shared back then still work: they go to
+// the same page without the #.
+const fromOldLink = (hash) => (hash.startsWith('#/') ? '/' + hash.slice(1).replace(/^\/+/, '') : null)
+const oldLink = fromOldLink(window.location.hash)
+if (oldLink) window.history.replaceState(null, '', oldLink)
+
 const router = createRouter({
-  history: createWebHashHistory(),
+  // Nginx answers every page address with index.html (see nginx/default.conf).
+  history: createWebHistory(),
   routes: [
     ...routes,
     // Kept out of `routes` so it doesn't appear in the site menu.
@@ -85,6 +92,12 @@ const router = createRouter({
   },
 })
 
+// An old link opened in a tab that already has the site open.
+router.beforeEach((to) => {
+  const path = fromOldLink(to.hash)
+  if (path) return { ...router.resolve(path), replace: true }
+})
+
 // After the site is rebuilt, a tab opened earlier still asks for the old page files
 // (e.g. AsoEbi-<old>.js), which are gone, so links to those pages did nothing. Load
 // the new version of the site at the page that was clicked. The stored flag stops a
@@ -97,7 +110,6 @@ router.onError((err, to) => {
   if (!missingFile || sessionStorage.getItem(RELOADED) === to.fullPath) return
   sessionStorage.setItem(RELOADED, to.fullPath)
   location.assign(router.resolve(to.fullPath).href)
-  location.reload()
 })
 router.afterEach(() => sessionStorage.removeItem(RELOADED))
 

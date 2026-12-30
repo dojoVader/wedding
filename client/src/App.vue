@@ -15,7 +15,7 @@ const route = useRoute()
 const opened = ref(invitationOpened())
 const covered = ref(true) // until the hearts have faded and the site is shown
 // The first page isn't known yet on the first render, so look at the address itself.
-const isAdmin = computed(() => (route.matched.length ? route.meta.admin : location.hash.startsWith('#/admin')))
+const isAdmin = computed(() => (route.matched.length ? route.meta.admin : /^\/admin(\/|$)/.test(location.pathname)))
 const showInvitation = computed(() => !opened.value && !isAdmin.value)
 </script>
 
