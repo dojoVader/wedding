@@ -5,7 +5,7 @@ import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 const WEDDING = new Date('2027-03-27T11:00:00+01:00').getTime()
 
 const now = ref(Date.now())
-const left = computed(() => Math.max(0, Math.floor((WEDDING - now.value) / 1000)))
+const left = computed(() => Math.max(0, Math.ceil((WEDDING - now.value) / 1000)))
 const pad = (n, size = 2) => String(n).padStart(size, '0')
 const days = computed(() => Math.floor(left.value / 86400))
 const parts = computed(() => [
@@ -15,10 +15,22 @@ const parts = computed(() => [
   { label: 'Seconds', value: pad(left.value % 60) },
 ])
 
-// Read from the clock each time, so it stays right after the tab has been asleep.
+// Reads the clock each time and waits for its next full second, so it never drifts or
+// skips a second, and is right again as soon as a sleeping tab is reopened.
 let timer
-onMounted(() => { timer = setInterval(() => { now.value = Date.now() }, 1000) })
-onBeforeUnmount(() => clearInterval(timer))
+function tick() {
+  clearTimeout(timer)
+  now.value = Date.now()
+  timer = setTimeout(tick, 1000 - (now.value % 1000))
+}
+onMounted(() => {
+  tick()
+  document.addEventListener('visibilitychange', tick)
+})
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  document.removeEventListener('visibilitychange', tick)
+})
 </script>
 
 <template>

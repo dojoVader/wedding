@@ -1,7 +1,21 @@
-import { Body, Controller, DefaultValuePipe, Get, HttpCode, ParseIntPipe, Post, Put, Query, UseGuards } from '@nestjs/common'
+import { Body, Controller, DefaultValuePipe, Get, HttpCode, Param, ParseIntPipe, Post, Put, Query, UseGuards } from '@nestjs/common'
 import { AdminGuard } from '../admin/admin.guard.js'
+import { EnableDeliveryReportsDto } from './dto/enable-delivery-reports.dto.js'
 import { SaveSmsSettingsDto } from './dto/save-sms-settings.dto.js'
 import { SmsService } from './sms.service.js'
+
+/** Called by KudiSMS with what became of each text. */
+@Controller('sms/webhook')
+export class SmsWebhookController {
+  constructor(private readonly sms: SmsService) {}
+
+  // The body arrives as plain text; see configureApp.
+  @Post(':secret')
+  @HttpCode(200)
+  report(@Param('secret') secret: string, @Body() body: unknown) {
+    return this.sms.deliveryReport(secret, body)
+  }
+}
 
 /** The admin SMS page. */
 @Controller('admin/sms')
@@ -22,6 +36,12 @@ export class AdminSmsController {
   @Get('balance')
   balance() {
     return this.sms.balance()
+  }
+
+  @Post('delivery-reports')
+  @HttpCode(200)
+  deliveryReports(@Body() dto: EnableDeliveryReportsDto) {
+    return this.sms.enableDeliveryReports(dto.site)
   }
 
   /** ?page=1 */

@@ -24,7 +24,7 @@ import { AdminPhotosController, PhotosController } from './photos/photos.control
 import { SmsMessage } from './sms/entities/sms-message.entity.js'
 import { SmsSettings } from './sms/entities/sms-settings.entity.js'
 import { SmsService } from './sms/sms.service.js'
-import { AdminSmsController } from './sms/sms.controller.js'
+import { AdminSmsController, SmsWebhookController } from './sms/sms.controller.js'
 
 @Module({
   imports: [
@@ -56,6 +56,7 @@ import { AdminSmsController } from './sms/sms.controller.js'
     AdminAsoebiController,
     PhotosController,
     AdminPhotosController,
+    SmsWebhookController,
     AdminSmsController,
   ],
   providers: [AuthService, TicketsService, RsvpService, AsoebiService, AsoebiAccessService, PhotosService, SmsService],

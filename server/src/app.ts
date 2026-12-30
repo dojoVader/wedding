@@ -16,6 +16,12 @@ function firstMessage(errors: ValidationError[]): string | undefined {
 export function configureApp(app: INestApplication) {
   app.setGlobalPrefix('api')
   app.use(cookieParser())
+  // KudiSMS doesn't say how it labels its delivery reports, so take them as plain text
+  // whatever the label, and read the JSON ourselves.
+  ;(app as NestExpressApplication).useBodyParser('text', {
+    type: (req) => !!req.url?.startsWith('/api/sms/webhook/'),
+    limit: '20kb',
+  })
   // Checks request bodies against their DTO classes (class-validator), dropping
   // unknown fields. Answers with the first problem as one readable message.
   app.useGlobalPipes(
