@@ -14,6 +14,7 @@ const props = defineProps({
       { id: 'g', title: 'Jacob Gele', desc: 'Head tie only', price: 35000 },
       { id: 'm10', title: 'For Men — 10 Yards', desc: 'With fila', price: 400000 },
       { id: 'm5', title: 'For Men — 5 Yards', desc: 'With fila', price: 200000 },
+      { id: 'f', title: 'Fila', desc: 'Cap only', price: 10000 },
     ],
   },
   account: {
